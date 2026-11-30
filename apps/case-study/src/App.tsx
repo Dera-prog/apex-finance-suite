@@ -751,15 +751,15 @@ function System() {
               </div>
               <div className="cs-plan-card">
                 <div className="top">
-                  <b style={{ fontFamily: 'var(--font-ui)', fontSize: 12 }}>New Laptop Fund</b>
-                  <span>48%</span>
+                  <b style={{ fontFamily: 'var(--font-ui)', fontSize: 12 }}>Shop Restock Fund</b>
+                  <span>69%</span>
                 </div>
                 <b>₦412,500</b>
                 <div className="cs-plan-progress">
-                  <i style={{ width: '48.5%' }} />
+                  <i style={{ width: '69%' }} />
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 8, fontSize: 10, color: '#5F6A7E', fontWeight: 700 }}>
-                  <span>of ₦850,000</span>
+                  <span>of ₦600,000</span>
                   <span>Auto-save ₦50k</span>
                 </div>
               </div>

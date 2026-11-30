@@ -21,7 +21,7 @@ The demo apps sign in with a real one-time code from the API; until an SMS gatew
 | **Desktop app** | **Mobile PWA** |
 | ![Desktop dashboard](docs/screenshots/desktop-overview.png) | ![Mobile home screen](docs/screenshots/mobile-home.png) |
 
-All four run the shared demo account (Ada Okafor). Also: [desktop invest screen](docs/screenshots/desktop-invest.png).
+All four run the shared demo account (Amanda Okafor, a provision shop owner in Onitsha, saving since February 2026). Also: [desktop invest screen](docs/screenshots/desktop-invest.png).
 
 ## Repository layout
 

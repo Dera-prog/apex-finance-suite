@@ -157,7 +157,7 @@ function PhoneArt() {
         <div className="ps-head">
           <div>
             <small>Good morning,</small>
-            <b>Ada Okafor</b>
+            <b>Amanda Okafor</b>
           </div>
           <span className="ps-bell">
             <ShieldCheck size={15} />
@@ -382,7 +382,7 @@ function PlansVisual() {
     <div className="mini-stack" aria-hidden="true">
       <div className="mini-plan">
         <div className="mini-plan-top">
-          <b>Everyday Fund</b>
+          <b>Everyday Float</b>
           <span>12% p.a.</span>
         </div>
         <strong className="money">₦185,000</strong>
@@ -401,14 +401,14 @@ function PlansVisual() {
       </div>
       <div className="mini-plan">
         <div className="mini-plan-top">
-          <b>New Laptop Fund</b>
-          <span style={{ color: 'var(--green-700)' }}>48%</span>
+          <b>Shop Restock Fund</b>
+          <span style={{ color: 'var(--green-700)' }}>69%</span>
         </div>
         <strong className="money">₦412,500</strong>
         <div className="bar">
-          <i style={{ width: '48%', background: 'var(--green-700)' }} />
+          <i style={{ width: '69%', background: 'var(--green-700)' }} />
         </div>
-        <small>of ₦850,000 · auto-save ₦50,000</small>
+        <small>of ₦600,000 · auto-save ₦50,000</small>
       </div>
     </div>
   );
@@ -550,7 +550,7 @@ const detailPages = [
     tone: 'blue',
     icon: <Wallet size={20} />,
     title: 'Products',
-    copy: 'Everyday Fund, fixed deposit and target plans, the wallet states, and an order preview for NGX and US shares.',
+    copy: 'Everyday Float, fixed deposit and target plans, the wallet states, and an order preview for NGX and US shares.',
   },
   {
     to: '/how-it-works',
@@ -688,7 +688,7 @@ function DesktopBand() {
             <div className="band-main">
               <div className="band-main-head">
                 <div>
-                  <small>Good morning, Ada</small>
+                  <small>Good morning, Amanda</small>
                   <h4>Portfolio overview</h4>
                 </div>
                 <div style={{ textAlign: 'right' }}>
@@ -960,6 +960,99 @@ function Audience() {
   );
 }
 
+function Testimonials() {
+  const stories = [
+    {
+      name: 'Amanda Okafor',
+      initials: 'AO',
+      trade: 'Provision shop owner · Onitsha',
+      tint: '#FFDCCE',
+      quote:
+        'I started with ₦500 from the shop till. Ten months later I own Dangote Cement, GTCO and a little Nvidia, and my restock money still earns 14% while it waits.',
+      metric: '₦500 → 6 holdings in 10 months',
+    },
+    {
+      name: 'Amoke Adeyemi',
+      initials: 'AA',
+      trade: 'Market woman · Balogun',
+      tint: '#DCE9FF',
+      quote:
+        'Market money moves every hour. My daily sales sit in Everyday Float and I withdraw on Friday when the lorry comes. Interest lands at month end without me asking.',
+      metric: 'Flexible savings · 12% p.a.',
+    },
+    {
+      name: 'Debo Ogunleye',
+      initials: 'DO',
+      trade: 'Mechanic · Ikorodu',
+      tint: '#C3F3C6',
+      quote:
+        'When a customer pays for parts, the profit goes to School Fees before I touch it. The app tells me it is saved, not spent — that changed how I keep money.',
+      metric: 'Target plan · ₦25,000 auto-save',
+    },
+    {
+      name: 'Praise Eze',
+      initials: 'PE',
+      trade: 'Salary earner · Abuja',
+      tint: '#F4CCF9',
+      quote:
+        'Pay day used to disappear by the weekend. Now ₦50,000 leaves my salary into the Rent Reserve the same morning, and I budget what is left.',
+      metric: 'Fixed deposit · 16% p.a.',
+    },
+    {
+      name: 'Seye Balogun',
+      initials: 'SB',
+      trade: 'Freelancer · Lekki',
+      tint: '#CDEFF6',
+      quote:
+        'Clients pay me in dollars. I fund the USD wallet, buy US shares in a few taps, and still see both currencies in one balance instead of three apps.',
+      metric: 'NGX + US shares in one account',
+    },
+    {
+      name: 'Tunde Salami',
+      initials: 'TS',
+      trade: 'Okada rider · Ibadan',
+      tint: '#FFE7B8',
+      quote:
+        'I save ₦2,000 on good days and nothing on slow ones. Starting small did not stop me — the progress bar just kept going up until it was real money.',
+      metric: 'Started with ₦2,000',
+    },
+  ];
+
+  return (
+    <section className="section" id="stories">
+      <div className="wrap">
+        <SectionHead
+          eyebrow="Customer stories"
+          title={
+            <>
+              Real hustles. <em>Small money, moved well.</em>
+            </>
+          }
+          copy="Six people Apex is designed around — a provision shop, a market stall, a workshop, a salary, a freelance laptop and an okada. Each one saves on a different rhythm."
+        />
+        <div className="story-grid">
+          {stories.map((story) => (
+            <figure className="story-card reveal" key={story.name}>
+              <blockquote>“{story.quote}”</blockquote>
+              <figcaption>
+                <span className="story-avatar" style={{ background: story.tint }}>
+                  {story.initials}
+                </span>
+                <span className="story-who">
+                  <b>{story.name}</b>
+                  <em>{story.trade}</em>
+                </span>
+              </figcaption>
+              <span className="story-metric">{story.metric}</span>
+            </figure>
+          ))}
+        </div>
+        <p className="story-note">Composite stories written from our user research — not paid endorsements.</p>
+      </div>
+    </section>
+  );
+}
+
 function Home() {
   return (
     <>
@@ -967,6 +1060,7 @@ function Home() {
       <Strip />
       <Products />
       <Audience />
+      <Testimonials />
       <DesktopBand />
       <Explore />
       <Install />

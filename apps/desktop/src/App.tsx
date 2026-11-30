@@ -124,6 +124,9 @@ function StatusPill({ status }: { status: Txn['status'] }) {
 const amountTone = (t: TxnDto) =>
   t.status === 'Failed' ? 'amount-void' : t.amountKobo >= 0 ? 'amount-in' : 'amount-out';
 
+const txnMoney = (t: TxnDto, decimals: 0 | 2 = 0) =>
+  t.currency === 'USD' ? formatUsd(abs(t.amountKobo)) : formatNgn(abs(t.amountKobo), decimals);
+
 const rowProps = (onClick: () => void) => ({
   className: 'clickable',
   tabIndex: 0,
@@ -792,7 +795,7 @@ function NewPlanModal({ onClose }: { onClose: () => void }) {
               setName(e.target.value);
               setPreset('');
             }}
-            placeholder={kind === 'fixed' ? 'e.g. Rent Reserve' : kind === 'target' ? 'e.g. New Laptop Fund' : 'e.g. Everyday Fund'}
+            placeholder={kind === 'fixed' ? 'e.g. Rent Reserve' : kind === 'target' ? 'e.g. Shop Restock Fund' : 'e.g. Everyday Float'}
           />
         </div>
         <div className="field">
@@ -1122,7 +1125,7 @@ function ReceiptModal({ txn, onClose }: { txn: TxnDto; onClose: () => void }) {
           <Avatar initials="AO" size={40} ring tint="#FFDCCE" />
           <b style={{ color: positive ? 'var(--green-700)' : txn.status === 'Failed' ? 'var(--ink-500)' : 'var(--ink-900)' }}>
             {txn.status === 'Failed' ? '' : positive ? '+' : '−'}
-            {formatNgn(abs(txn.amountKobo), 2)}
+            {txnMoney(txn, 2)}
           </b>
           <span>{txn.title}</span>
         </div>
@@ -1191,6 +1194,68 @@ function Overview({
   const line = chart
     .map((v, i) => `${i === 0 ? 'M' : 'L'}${(i / (chart.length - 1)) * 340} ${104 - (v / 72) * 96}`)
     .join(' ');
+
+  const oldestFirst = [...s.txns].reverse();
+  const monthYear = (iso: string) => new Date(iso).toLocaleDateString('en-NG', { month: 'short', year: 'numeric' });
+  const firstDeposit = oldestFirst.find((t) => t.type === 'deposit' && t.status === 'Completed' && t.currency === 'NGN');
+  const firstPlan = [...s.plans].sort((a, b) => a.opened.localeCompare(b.opened))[0];
+  const firstNgx = oldestFirst.find((t) => t.type === 'invest' && t.currency === 'NGN');
+  const firstUs = oldestFirst.find((t) => t.type === 'invest' && t.currency === 'USD');
+  const journey: Array<{ key: string; date: string; value: string; label: string; note: string; tint: string; color: string; icon: ReactNode }> = [];
+  if (firstDeposit)
+    journey.push({
+      key: 'start',
+      date: monthYear(firstDeposit.date),
+      value: `+${txnMoney(firstDeposit)}`,
+      label: 'First deposit',
+      note: firstDeposit.meta,
+      tint: '#C3F3C6',
+      color: '#06720C',
+      icon: <ArrowDownLeft size={15} />,
+    });
+  if (firstPlan)
+    journey.push({
+      key: 'plan',
+      date: monthYear(firstPlan.opened),
+      value: firstPlan.name,
+      label: 'First savings plan',
+      note: `${firstPlan.rate}% p.a. · ${firstPlan.kind}`,
+      tint: firstPlan.pastel,
+      color: firstPlan.color,
+      icon: planIcon(firstPlan.icon),
+    });
+  if (firstNgx)
+    journey.push({
+      key: 'ngx',
+      date: monthYear(firstNgx.date),
+      value: firstNgx.title,
+      label: 'First NGX shares',
+      note: `${txnMoney(firstNgx)} · Nigerian Exchange`,
+      tint: '#EBFAEC',
+      color: '#06720C',
+      icon: <LineChart size={15} />,
+    });
+  if (firstUs)
+    journey.push({
+      key: 'us',
+      date: monthYear(firstUs.date),
+      value: firstUs.title,
+      label: 'First US shares',
+      note: `${txnMoney(firstUs)} · NASDAQ`,
+      tint: '#EAF8FB',
+      color: '#0e7490',
+      icon: <TrendingUp size={15} />,
+    });
+  journey.push({
+    key: 'today',
+    date: 'Today',
+    value: formatNgn(s.total),
+    label: 'All together now',
+    note: `${s.plans.length} plans · ${s.holdings.length} holdings`,
+    tint: '#FFDCCE',
+    color: '#B54708',
+    icon: <Sparkles size={15} />,
+  });
 
   return (
     <div className="page page-enter">
@@ -1295,6 +1360,31 @@ function Overview({
           </div>
           <b>{formatUsd(s.investUsd)}</b>
           <small>{s.holdings.filter((h) => ['AAPL', 'MSFT', 'NVDA', 'GOOGL', 'AMZN'].includes(h.symbol)).length} US holdings</small>
+        </div>
+      </div>
+
+      <div className="panel journey-panel">
+        <div className="panel-head">
+          <div>
+            <h2>Amanda’s journey</h2>
+            <p>From her first ₦500 deposit to shares on two exchanges</p>
+          </div>
+          <span className="journey-badge">Since Feb 2026</span>
+        </div>
+        <div className="journey">
+          {journey.map((step) => (
+            <div className="journey-step" key={step.key}>
+              <div className="journey-rail">
+                <span className="journey-dot" style={{ background: step.tint, color: step.color }}>
+                  {step.icon}
+                </span>
+              </div>
+              <span className="journey-date">{step.date}</span>
+              <b className="journey-value">{step.value}</b>
+              <span className="journey-label">{step.label}</span>
+              <span className="journey-note">{step.note}</span>
+            </div>
+          ))}
         </div>
       </div>
 
@@ -1432,7 +1522,7 @@ function Overview({
                   </td>
                   <td className={`num ${amountTone(t)}`}>
                     {t.amountKobo >= 0 ? '+' : '−'}
-                    {formatNgn(abs(t.amountKobo))}
+                    {txnMoney(t)}
                   </td>
                 </tr>
               ))}
@@ -1638,7 +1728,7 @@ function WalletPage({ open }: { open: (m: ModalState) => void }) {
                 <td style={{ color: 'var(--ink-500)', fontSize: 10.5 }}>{shortDate(t.date)}</td>
                 <td className={`num ${t.amountKobo >= 0 ? 'amount-in' : 'amount-out'}`}>
                   {t.amountKobo >= 0 ? '+' : '−'}
-                  {formatNgn(abs(t.amountKobo))}
+                  {txnMoney(t)}
                 </td>
               </tr>
             ))}
@@ -2132,7 +2222,7 @@ function ActivityPage({
                 <td style={{ color: 'var(--ink-500)', fontSize: 9.5, fontWeight: 650 }}>{t.ref}</td>
                 <td className={`num ${t.amountKobo >= 0 ? 'amount-in' : 'amount-out'}`}>
                   {t.amountKobo >= 0 ? '+' : '−'}
-                  {formatNgn(abs(t.amountKobo))}
+                  {txnMoney(t)}
                 </td>
               </tr>
             ))}
@@ -3260,7 +3350,7 @@ function NewOverview({
                     </td>
                     <td className={`num ${amountTone(t)}`}>
                       {t.amountKobo >= 0 ? '+' : '−'}
-                      {formatNgn(abs(t.amountKobo))}
+                      {txnMoney(t)}
                     </td>
                   </tr>
                 ))}

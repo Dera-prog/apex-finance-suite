@@ -90,7 +90,7 @@ function HomeScreen() {
         <div className="avatar">AO</div>
         <div className="greet">
           <small>Good morning,</small>
-          <b>Ada Okafor</b>
+          <b>Amanda Okafor</b>
         </div>
         <div className="mp-icon-btn">
           <Bell size={11} />
@@ -307,7 +307,7 @@ function ProfileScreen() {
         <div className="mp-profile-head">
           <div className="avatar">AO</div>
           <div>
-            <b>Ada Okafor</b>
+            <b>Amanda Okafor</b>
             <small>{user.phone}</small>
             <div className="mp-verified">
               <ShieldCheck size={6} /> Level 2 · Verified
@@ -499,14 +499,14 @@ function SaveHeader() {
         </div>
         <div className="mp-plan-card">
           <div className="row">
-            New Laptop Fund <span>48%</span>
+            Shop Restock Fund <span>69%</span>
           </div>
           <div className="amt">₦412,500</div>
           <div className="bar">
-            <i style={{ width: '48.5%' }} />
+            <i style={{ width: '69%' }} />
           </div>
           <div className="meta">
-            <span>of ₦850,000</span>
+            <span>of ₦600,000</span>
             <span>Auto-save ₦50k</span>
           </div>
         </div>
@@ -558,7 +558,7 @@ export function MiniDesktop() {
         </div>
         <div className="md-main">
           <div className="md-top">
-            <b>Good morning, Ada</b>
+            <b>Good morning, Amanda</b>
             <span className="pill pill-green">
               <ShieldCheck size={7} /> KYC verified
             </span>
@@ -609,10 +609,10 @@ export function MiniDesktop() {
               <div className="t">Goals</div>
               <div style={{ marginTop: 6 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 6, fontWeight: 800 }}>
-                  New Laptop Fund <span>48%</span>
+                  Shop Restock Fund <span>69%</span>
                 </div>
                 <div style={{ height: 4, borderRadius: 99, background: '#EDF0F5', marginTop: 4 }}>
-                  <div style={{ width: '48%', height: '100%', borderRadius: 99, background: '#06720C' }} />
+                  <div style={{ width: '69%', height: '100%', borderRadius: 99, background: '#06720C' }} />
                 </div>
               </div>
               <div style={{ marginTop: 9 }}>

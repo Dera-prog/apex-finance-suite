@@ -5,7 +5,7 @@ const plans = [
   {
     tone: 'blue',
     icon: <Zap size={20} />,
-    name: 'Everyday Fund',
+    name: 'Everyday Float',
     rate: '12% p.a.',
     rateNote: 'Illustrative rate',
     term: 'No lock-in',
@@ -107,7 +107,7 @@ export default function ProductsPage() {
               <span>Money out</span>
             </div>
             <div className="spec-row">
-              <b data-label="Plan">Everyday Fund</b>
+              <b data-label="Plan">Everyday Float</b>
               <span data-label="Rate">12% p.a. illustrative</span>
               <span data-label="Term">None</span>
               <span data-label="Money out">Any time, back to wallet</span>

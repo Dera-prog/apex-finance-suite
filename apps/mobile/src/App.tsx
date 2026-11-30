@@ -90,6 +90,8 @@ type InstallCtx = {
 const TODAY = new Date();
 
 const maskAmount = (hide: boolean, value: string) => (hide ? '••••••' : value);
+const txnMoney = (t: TxnDto, decimals: 0 | 2 = 0) =>
+  t.currency === 'USD' ? formatUsd(abs(t.amountKobo)) : formatNgn(abs(t.amountKobo), decimals);
 const greeting = () => {
   const hour = new Date().getHours();
   if (hour < 12) return 'Good morning';
@@ -683,7 +685,7 @@ function HomeScreen({
                 <span className={`txn-amount ${credited ? 'up' : ''}${t.status === 'Failed' ? ' void' : ''}`}>
                   {maskAmount(
                     hide,
-                    t.status === 'Failed' ? formatNgn(abs(t.amountKobo)) : `${credited ? '+' : '−'}${formatNgn(abs(t.amountKobo))}`,
+                    t.status === 'Failed' ? txnMoney(t) : `${credited ? '+' : '−'}${txnMoney(t)}`,
                   )}
                 </span>
               </button>
@@ -861,7 +863,7 @@ function NewHome({
                   <span className={`txn-amount ${credited ? 'up' : ''}${t.status === 'Failed' ? ' void' : ''}`}>
                     {maskAmount(
                       hide,
-                      t.status === 'Failed' ? formatNgn(abs(t.amountKobo)) : `${credited ? '+' : '−'}${formatNgn(abs(t.amountKobo))}`,
+                      t.status === 'Failed' ? txnMoney(t) : `${credited ? '+' : '−'}${txnMoney(t)}`,
                     )}
                   </span>
                 </button>
@@ -2962,7 +2964,7 @@ function ReceiptSheet({ txn, close }: { txn: TxnDto; close: () => void }) {
         </span>
         <h3>{failed ? 'Payment failed' : positive ? 'Money received' : 'Payment sent'}</h3>
         <b className={positive ? 'receipt-amount up' : `receipt-amount${failed ? ' void' : ''}`}>
-          {maskAmount(hide, `${failed ? '' : positive ? '+' : '−'}${formatNgn(abs(txn.amountKobo), 2)}`)}
+          {maskAmount(hide, `${failed ? '' : positive ? '+' : '−'}${txnMoney(txn, 2)}`)}
         </b>
         <p className="receipt-meta">{txn.title}</p>
         <div className="receipt-lines">
@@ -3093,7 +3095,7 @@ function ActivitySheet({ close, open }: { close: () => void; open: (o: Overlay) 
               </span>
               <span className="row-end">
                 <b className={credited ? 'green' : t.status === 'Failed' ? 'void' : ''}>
-                  {maskAmount(hide, t.status === 'Failed' ? formatNgn(abs(t.amountKobo)) : `${credited ? '+' : '−'}${formatNgn(abs(t.amountKobo))}`)}
+                  {maskAmount(hide, t.status === 'Failed' ? txnMoney(t) : `${credited ? '+' : '−'}${txnMoney(t)}`)}
                 </b>
                 <span className={t.status === 'Failed' ? 'delta down' : 'delta muted'}>{t.status}</span>
               </span>

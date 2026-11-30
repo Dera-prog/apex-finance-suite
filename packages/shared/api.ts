@@ -53,7 +53,11 @@ export type HoldingDto = {
   change: number;
 };
 
-export type TxnDto = Omit<Txn, 'amount'> & { amountKobo: Minor };
+export type TxnDto = Omit<Txn, 'amount'> & { amountKobo: Minor; currency: 'NGN' | 'USD' };
+
+/** Dollar activity is recorded with a US market or funding note, so the currency is read from the entry meta. */
+export const txnCurrency = (meta: string): 'NGN' | 'USD' =>
+  /\bUS\b|NASDAQ|NYSE|dollar/i.test(meta) ? 'USD' : 'NGN';
 
 export type MobileStateResponse = {
   account: AccountKind;

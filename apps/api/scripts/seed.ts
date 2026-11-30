@@ -1,10 +1,12 @@
 import pg from 'pg';
+import { txnCurrency } from '../../../packages/shared/api.js';
 import { demoMobileState } from '../../../packages/shared/demo-state.js';
 import { scriptDatabaseUrl } from './database-url.js';
 
 const { Client } = pg;
 
 const owner = (process.env.LEDGER_OWNER ?? 'demo').trim();
+const scope = (process.env.SEED_SCOPE ?? 'all').trim();
 const state = demoMobileState();
 
 type Posting = { account: string; currency: 'NGN' | 'USD'; amountMinor: number };
@@ -46,7 +48,18 @@ const post = async (
 await client.query('begin');
 
 try {
-  await client.query('truncate postings, entries, positions, plans, profiles, accounts restart identity cascade');
+  if (scope === 'owner') {
+    // Shared databases keep other people's accounts; reset only this owner's ledger.
+    await client.query('alter table postings disable trigger postings_no_delete');
+    await client.query('delete from entries where owner_id = $1', [owner]);
+    await client.query('alter table postings enable trigger postings_no_delete');
+    await client.query('delete from plans where owner_id = $1', [owner]);
+    await client.query('delete from positions where owner_id = $1', [owner]);
+    await client.query('delete from accounts where owner_id = $1', [owner]);
+    await client.query('delete from profiles where owner_id = $1', [owner]);
+  } else {
+    await client.query('truncate postings, entries, positions, plans, profiles, accounts restart identity cascade');
+  }
 
   const accounts: Array<[string, string, 'wallet' | 'savings_plan' | 'external', 'NGN' | 'USD']> = [
     ['wallet:NGN', 'Naira wallet', 'wallet', 'NGN'],
@@ -130,7 +143,7 @@ try {
 
   for (const txn of history) {
     const failed = txn.status !== 'Completed';
-    const currency = txn.type === 'invest' && /US|NASDAQ|NYSE/i.test(txn.meta) ? 'USD' : 'NGN';
+    const currency = txnCurrency(txn.meta);
     const wallet = `wallet:${currency}`;
     const plan = state.plans.find((item) => txn.title === item.name || txn.meta.startsWith(item.name));
 

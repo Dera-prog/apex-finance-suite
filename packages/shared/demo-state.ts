@@ -1,5 +1,6 @@
 import { banks, holdings, initialPlans, notifications, stocks, transactions, user, wallet } from './data.js';
 import type { HoldingDto, MobileStateResponse, PlanDto, TxnDto } from './api.js';
+import { txnCurrency } from './api.js';
 import { toMinor } from './money.js';
 
 const currencyOf = (symbol: string): 'NGN' | 'USD' =>
@@ -17,7 +18,7 @@ const toPlanDto = (plan: (typeof initialPlans)[number]): PlanDto => {
 
 const toTxnDto = (txn: (typeof transactions)[number]): TxnDto => {
   const { amount, ...rest } = txn;
-  return { ...rest, amountKobo: toMinor(amount) };
+  return { ...rest, amountKobo: toMinor(amount), currency: txnCurrency(txn.meta) };
 };
 
 /** The demo account, converted to minor units once, for any surface that serves or falls back to it. */

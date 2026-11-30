@@ -1,5 +1,6 @@
 import { banks, notifications, stocks } from '../../../packages/shared/data.js';
 import type { HoldingDto, MobileStateResponse, PlanDto, Profile, TxnDto } from '../../../packages/shared/api.js';
+import { txnCurrency } from '../../../packages/shared/api.js';
 import { roundMinor, toMinor } from '../../../packages/shared/money.js';
 import type { Minor } from '../../../packages/shared/money.js';
 import { db } from './db.js';
@@ -163,6 +164,7 @@ export async function readLedgerState(owner = LEDGER_OWNER): Promise<MobileState
           date: txn.occurred_at.toISOString(),
           ref: txn.reference,
           amountKobo: roundMinor(Number(txn.amount_minor ?? 0)) as Minor,
+          currency: txnCurrency(txn.meta),
         }),
       ),
       holdings,

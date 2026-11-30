@@ -100,7 +100,7 @@ export default function PricingPage() {
           <div className="page-grid three">
             <div className="mini-panel">
               <Wallet size={18} />
-              <h3>Everyday Fund · 12% p.a.</h3>
+              <h3>Everyday Float · 12% p.a.</h3>
               <p className="cost-line">
                 <strong>₦50,000</strong>
                 <span>kept for 30 days</span>
@@ -122,9 +122,9 @@ export default function PricingPage() {
               <RefreshCw size={18} />
               <h3>Target plan · auto-save</h3>
               <p className="cost-line">
-                <strong>₦850,000</strong>
+                <strong>₦600,000</strong>
                 <span>goal at ₦50,000/month</span>
-                <b>17 months</b>
+                <b>12 months</b>
               </p>
               <p>No separate rate promise. You can pause the schedule without a penalty.</p>
             </div>
@@ -136,7 +136,7 @@ export default function PricingPage() {
               <span>Interest timing</span>
             </div>
             <div className="spec-row">
-              <b data-label="Plan">Everyday Fund</b>
+              <b data-label="Plan">Everyday Float</b>
               <span data-label="Rate basis">12% p.a. illustrative, variable</span>
               <span data-label="Interest timing">Accrued daily, credited monthly</span>
             </div>
