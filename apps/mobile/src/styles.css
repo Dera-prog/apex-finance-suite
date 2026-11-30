@@ -3950,3 +3950,7 @@ html[data-theme='dark'] .ticker-item {
     display: none;
   }
 }
+
+.home-hi {
+  margin: 2px 0 14px;
+}

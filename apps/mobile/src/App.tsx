@@ -93,12 +93,6 @@ const TODAY = new Date();
 const maskAmount = (hide: boolean, value: string) => (hide ? '••••••' : value);
 const txnMoney = (t: TxnDto, decimals: 0 | 2 = 0) =>
   t.currency === 'USD' ? formatUsd(abs(t.amountKobo)) : formatNgn(abs(t.amountKobo), decimals);
-const greeting = () => {
-  const hour = new Date().getHours();
-  if (hour < 12) return 'Good morning';
-  if (hour < 17) return 'Good afternoon';
-  return 'Good evening';
-};
 const planIcon = (icon: string, size = 18) => {
   if (icon === 'lock') return <Lock size={size} />;
   if (icon === 'target') return <Target size={size} />;
@@ -478,9 +472,7 @@ function HomeScreen({
       <header className="screen-head home-head">
         <div>
           <p className="eyebrow">{TODAY.toLocaleDateString('en-NG', { weekday: 'long', day: 'numeric', month: 'long' })}</p>
-          <h1 className="screen-title">
-            {greeting()}, {s.user.firstName}
-          </h1>
+          <h1 className="screen-title">Hi {s.user.firstName}</h1>
         </div>
         <div className="head-actions">
           <button className="icon-btn bell" aria-label="Notifications" onClick={() => open({ type: 'notifications' })}>
@@ -779,6 +771,8 @@ function NewHome({
           {unread > 0 && <span className="dot">{unread}</span>}
         </button>
       </header>
+
+      <h1 className="screen-title home-hi">Hi {s.user.firstName}</h1>
 
       <section className="hero" aria-label="Total balance">
         <div className="hero-top">

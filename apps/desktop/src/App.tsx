@@ -2699,7 +2699,7 @@ function Topbar({
   return (
     <header className="topbar">
       <div className="tb-title">
-        <h1>{pageCopy[page].title}</h1>
+        <h1>{page === 'overview' ? `Hi ${s.user.firstName}` : pageCopy[page].title}</h1>
         <p>{pageCopy[page].sub}</p>
       </div>
       <label className="tb-search">
