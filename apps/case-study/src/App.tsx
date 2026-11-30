@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import {
-  ArrowDown,
+  ArrowLeft,
   ArrowRight,
   ArrowUpRight,
   Bike,
@@ -24,13 +24,14 @@ import {
 import { Logo } from '@shared/ui';
 import { links, isLive } from '@shared/links';
 import { MiniBrowser, MiniDesktop, MiniPhone } from './MiniDevices';
+import { Link, usePath } from './router';
 import './styles.css';
 import './devices.css';
 
 const launch = (url: string, fallback: string) => (isLive(url) ? url : fallback);
 const external = (url: string) => (isLive(url) ? { href: url, target: '_blank', rel: 'noreferrer' } : {});
 
-function useReveal() {
+function useReveal(path: string) {
   useEffect(() => {
     const els = Array.from(document.querySelectorAll<HTMLElement>('.reveal'));
     if (!('IntersectionObserver' in window)) {
@@ -50,10 +51,18 @@ function useReveal() {
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
-  }, []);
+  }, [path]);
 }
 
-function Nav() {
+const navItems = [
+  { to: '/brief', label: 'Brief' },
+  { to: '/system', label: 'System' },
+  { to: '/surfaces', label: 'Surfaces' },
+  { to: '/deep-dive', label: 'Deep dive' },
+  { to: '/measures', label: 'Measures' },
+];
+
+function Nav({ path }: { path: string }) {
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -64,16 +73,16 @@ function Nav() {
   return (
     <header className="cs-nav" style={{ paddingTop: scrolled ? 10 : 16 }}>
       <div className="cs-nav-inner">
-        <a href="#top" aria-label="Apex Finance case study, back to top">
+        <Link to="/" aria-label="Apex Finance case study, back to the top">
           <Logo size={32} />
-        </a>
+        </Link>
         <span className="cs-nav-tag">Case study · 2026</span>
-        <nav className="cs-nav-links" aria-label="Case study sections">
-          <a href="#brief">Brief</a>
-          <a href="#system">System</a>
-          <a href="#surfaces">Surfaces</a>
-          <a href="#deep-dive">Deep dive</a>
-          <a href="#measure">Measures</a>
+        <nav className="cs-nav-links" aria-label="Case study pages">
+          {navItems.map((item) => (
+            <Link key={item.to} to={item.to} aria-current={path === item.to ? 'page' : undefined}>
+              {item.label}
+            </Link>
+          ))}
         </nav>
       </div>
     </header>
@@ -103,9 +112,9 @@ function Hero() {
             two-flow Figma file became one coherent, shippable system.
           </p>
           <div className="cs-hero-actions">
-            <a className="btn btn-primary" href="#brief">
-              Read the case study <ArrowDown size={16} />
-            </a>
+            <Link className="btn btn-primary" to="/brief">
+              Read the brief <ArrowRight size={16} />
+            </Link>
           </div>
           <dl className="cs-meta">
             <div>
@@ -1269,43 +1278,35 @@ function Footer() {
           <div>
             <Logo size={34} />
             <p>
-              A product design case study and working prototype for a Nigeria-first savings,
-              payments and share-investing platform. Built from the Apex Finance PRD and Figma
-              design file.
+              A product design case study and working build for a Nigeria-first savings, payments
+              and share-investing product. Built from the Apex Finance PRD and Figma design file.
             </p>
           </div>
           <div>
             <h3>Explore</h3>
             <ul>
-              <li>
-                <a href="#brief">The brief</a>
-              </li>
-              <li>
-                <a href="#system">Design system</a>
-              </li>
-              <li>
-                <a href="#deep-dive">Mobile deep dive</a>
-              </li>
-              <li>
-                <a href="#measure">Measures</a>
-              </li>
+              {pages.map((p) => (
+                <li key={p.to}>
+                  <Link to={p.to}>{p.label}</Link>
+                </li>
+              ))}
             </ul>
           </div>
           <div>
             <h3>Live surfaces</h3>
             <ul>
               <li>
-                <a href={launch(links.mobile, '#surfaces')} {...external(links.mobile)}>
+                <a href={launch(links.mobile, '/surfaces')} {...external(links.mobile)}>
                   Mobile app
                 </a>
               </li>
               <li>
-                <a href={launch(links.desktop, '#surfaces')} {...external(links.desktop)}>
+                <a href={launch(links.desktop, '/surfaces')} {...external(links.desktop)}>
                   Desktop app
                 </a>
               </li>
               <li>
-                <a href={launch(links.website, '#surfaces')} {...external(links.website)}>
+                <a href={launch(links.website, '/surfaces')} {...external(links.website)}>
                   Website
                 </a>
               </li>
@@ -1313,7 +1314,7 @@ function Footer() {
           </div>
         </div>
         <div className="cs-footer-bottom">
-          <span>© 2026 Apex Finance — concept case study.</span>
+          <span>© 2026 Apex Finance — product case study.</span>
           <span>Lagos · Nigeria</span>
         </div>
         <p className="cs-disclaimer">
@@ -1329,29 +1330,249 @@ function Footer() {
   );
 }
 
+const pages = [
+  {
+    to: '/brief',
+    label: 'Brief',
+    range: '01–05',
+    blurb: 'The PRD, the problem statement, the two audiences, four principles and the four-tab structure.',
+    lede: 'The problem, the people and the rules that shaped every screen.',
+  },
+  {
+    to: '/system',
+    label: 'System',
+    range: '06',
+    blurb: 'Semantic colour, Sora and Manrope, shared components and the rules the system protects.',
+    lede: 'Colour as product code, type as tone, components as one repeated grammar.',
+  },
+  {
+    to: '/surfaces',
+    label: 'Surfaces',
+    range: '07',
+    blurb: 'The installable PWA, the desktop workspace and the website that earns trust first.',
+    lede: 'One system, three contexts — mobile, desktop and the public website.',
+  },
+  {
+    to: '/deep-dive',
+    label: 'Deep dive',
+    range: '08–09',
+    blurb: 'Onboarding, home, savings and investing — plus the identity, receipt and risk design.',
+    lede: "Four flows that carry the product's risk, and the compliance material behind them.",
+  },
+  {
+    to: '/measures',
+    label: 'Measures',
+    range: '10–11',
+    blurb: 'The KPIs, the guardrails, the open questions and what to validate next.',
+    lede: 'The numbers that prove it works, and what I would test next.',
+  },
+];
+
+const meta: Record<string, { title: string; description: string }> = {
+  '/': {
+    title: 'Apex Finance — Product Case Study',
+    description:
+      'A product design case study for Apex Finance — a Nigeria-first savings, payments and share-investing product for everyday earners and roadside shops.',
+  },
+  '/brief': {
+    title: 'Brief — Apex Finance Case Study',
+    description:
+      'The brief behind Apex Finance: the problem, the people it serves, four product principles and the four-tab information architecture.',
+  },
+  '/system': {
+    title: 'System — Apex Finance Case Study',
+    description:
+      'The Apex design system: semantic colour, Sora and Manrope type, shared components and the rules that keep three surfaces consistent.',
+  },
+  '/surfaces': {
+    title: 'Surfaces — Apex Finance Case Study',
+    description:
+      "Apex Finance's three live surfaces: an installable mobile PWA, a desktop workspace and the marketing website.",
+  },
+  '/deep-dive': {
+    title: 'Deep dive — Apex Finance Case Study',
+    description:
+      "Deep dive into Apex's highest-risk flows — onboarding, home, savings and investing — plus identity, receipt and investment-risk design.",
+  },
+  '/measures': {
+    title: 'Measures — Apex Finance Case Study',
+    description:
+      'The KPIs and guardrails Apex Finance should be judged on, and the validation work still to do.',
+  },
+};
+
+function usePageMeta(path: string) {
+  useEffect(() => {
+    const entry = meta[path];
+    document.title = entry ? entry.title : 'Not found — Apex Finance Case Study';
+    const tag = document.querySelector('meta[name="description"]');
+    if (tag && entry) tag.setAttribute('content', entry.description);
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }, [path]);
+}
+
+function PageHead({ range, title, lede }: { range: string; title: string; lede: string }) {
+  return (
+    <header className="cs-page-head">
+      <div className="cs-wrap">
+        <div className="cs-page-crumb">Case study · {range}</div>
+        <h1>{title}</h1>
+        <p>{lede}</p>
+      </div>
+    </header>
+  );
+}
+
+function PagePager({ to }: { to: string }) {
+  const i = pages.findIndex((p) => p.to === to);
+  const prev = pages[i - 1];
+  const next = pages[i + 1];
+  return (
+    <div className="cs-wrap">
+      <nav className="cs-pager" aria-label="Case study pages">
+        {prev ? (
+          <Link className="prev" to={prev.to}>
+            <span>
+              <ArrowLeft size={14} /> Previous
+            </span>
+            <b>{prev.label}</b>
+          </Link>
+        ) : (
+          <span />
+        )}
+        {next ? (
+          <Link className="next" to={next.to}>
+            <span>
+              Next <ArrowRight size={14} />
+            </span>
+            <b>{next.label}</b>
+          </Link>
+        ) : (
+          <span />
+        )}
+      </nav>
+    </div>
+  );
+}
+
+function Landing() {
+  return (
+    <>
+      <Hero />
+      <Provenance />
+      <section className="cs-index">
+        <div className="cs-wrap">
+          <div className="cs-index-head reveal">
+            <span>Inside the case study</span>
+            <p>Five parts, in the order they were built.</p>
+          </div>
+          <div className="cs-index-grid">
+            {pages.map((p) => (
+              <Link className="cs-index-card reveal" to={p.to} key={p.to}>
+                <span className="range">{p.range}</span>
+                <h2>{p.label}</h2>
+                <p>{p.blurb}</p>
+                <span className="go">
+                  Read {p.label} <ArrowRight size={14} />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+      <Cta />
+    </>
+  );
+}
+
+function BriefPage() {
+  return (
+    <>
+      <PageHead range="01–05" title="Brief" lede={pages[0].lede} />
+      <Brief />
+      <Problem />
+      <Personas />
+      <Principles />
+      <Architecture />
+      <PagePager to="/brief" />
+    </>
+  );
+}
+
+function SystemPage() {
+  return (
+    <>
+      <PageHead range="06" title="System" lede={pages[1].lede} />
+      <System />
+      <PagePager to="/system" />
+    </>
+  );
+}
+
+function SurfacesPage() {
+  return (
+    <>
+      <PageHead range="07" title="Surfaces" lede={pages[2].lede} />
+      <Surfaces />
+      <PagePager to="/surfaces" />
+    </>
+  );
+}
+
+function DeepDivePage() {
+  return (
+    <>
+      <PageHead range="08–09" title="Deep dive" lede={pages[3].lede} />
+      <DeepDive />
+      <Trust />
+      <PagePager to="/deep-dive" />
+    </>
+  );
+}
+
+function MeasuresPage() {
+  return (
+    <>
+      <PageHead range="10–11" title="Measures" lede={pages[4].lede} />
+      <Measures />
+      <Reflection />
+      <PagePager to="/measures" />
+    </>
+  );
+}
+
+function NotFound() {
+  return (
+    <header className="cs-page-head">
+      <div className="cs-wrap">
+        <div className="cs-page-crumb">404</div>
+        <h1>Page not found.</h1>
+        <p>
+          That part of the case study does not exist. <Link to="/">Back to the start</Link>.
+        </p>
+      </div>
+    </header>
+  );
+}
+
 export default function App() {
-  useReveal();
+  const path = usePath();
+  useReveal(path);
+  usePageMeta(path);
   return (
     <div className="cs">
-      <a className="skip-link" href="#brief">
-        Skip to case study
+      <a className="skip-link" href="#main">
+        Skip to content
       </a>
-      <Nav />
-      <main>
-        <Hero />
-        <Provenance />
-        <Brief />
-        <Problem />
-        <Personas />
-        <Principles />
-        <Architecture />
-        <System />
-        <Surfaces />
-        <DeepDive />
-        <Trust />
-        <Measures />
-        <Reflection />
-        <Cta />
+      <Nav path={path} />
+      <main id="main">
+        {path === '/' && <Landing />}
+        {path === '/brief' && <BriefPage />}
+        {path === '/system' && <SystemPage />}
+        {path === '/surfaces' && <SurfacesPage />}
+        {path === '/deep-dive' && <DeepDivePage />}
+        {path === '/measures' && <MeasuresPage />}
+        {!meta[path] && path !== '/' && <NotFound />}
       </main>
       <Footer />
     </div>
