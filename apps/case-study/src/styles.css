@@ -652,7 +652,7 @@
 
 .cs-personas {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
 
@@ -692,9 +692,51 @@
   color: var(--purple-700);
 }
 
-.cs-persona:nth-child(3) .glyph {
-  background: var(--green-50);
-  color: var(--green-700);
+.cs-persona-trades {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 18px;
+}
+
+.cs-persona-trades span {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--paper-line);
+  background: var(--paper);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--cs-muted);
+}
+
+.cs-audience-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 16px 20px;
+  border-radius: 20px;
+  border: 1px solid var(--paper-line);
+  background: var(--paper-2);
+}
+
+.cs-audience-strip b {
+  margin-right: 8px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cs-muted);
+}
+
+.cs-audience-strip span {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--blue-50);
+  color: var(--blue-700);
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .cs-persona-top h3 {

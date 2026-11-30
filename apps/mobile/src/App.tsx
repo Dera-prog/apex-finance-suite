@@ -2697,7 +2697,7 @@ function MoneySheet({
         <p className="help">
           Available {mode === 'add' ? 'limit' : 'balance'}: {maskAmount(s.prefs.hideBalance, formatNgn(cfg.available))}
         </p>
-        {mode === 'plan-add' && <p className="help">Top-ups run from ₦1,000 to ₦500,000.</p>}
+        {mode === 'plan-add' && <p className="help">Top-ups run from ₦1,000 to ₦500,000 and above.</p>}
 
         {mode === 'transfer' ? (
           <label className="field">
@@ -2750,6 +2750,24 @@ function MoneySheet({
   );
 }
 
+type GoalPreset = {
+  label: string;
+  name: string;
+  kind: PlanKind;
+  initial: string;
+  target?: string;
+  monthly?: string;
+};
+
+const goalPresets: GoalPreset[] = [
+  { label: 'Market restock', name: 'Market restock', kind: 'flexible', initial: '10000' },
+  { label: 'Keke repair', name: 'Keke repair fund', kind: 'target', initial: '5000', target: '150000', monthly: '15000' },
+  { label: 'Shop rent', name: 'Shop rent', kind: 'target', initial: '20000', target: '600000', monthly: '50000' },
+  { label: 'School fees', name: 'School fees', kind: 'target', initial: '10000', target: '250000', monthly: '25000' },
+  { label: 'Tailoring', name: 'Tailoring materials', kind: 'flexible', initial: '5000' },
+  { label: 'Poultry feed', name: 'Poultry feed', kind: 'target', initial: '10000', target: '200000', monthly: '30000' },
+];
+
 function NewPlanSheet({ close, open }: { close: () => void; open: (o: Overlay) => void }) {
   const s = useStore();
   const [kind, setKind] = useState<PlanKind>('flexible');
@@ -2757,6 +2775,7 @@ function NewPlanSheet({ close, open }: { close: () => void; open: (o: Overlay) =
   const [initial, setInitial] = useState('50000');
   const [target, setTarget] = useState('500000');
   const [monthly, setMonthly] = useState('25000');
+  const [preset, setPreset] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [reauth, setReauth] = useState(false);
@@ -2765,6 +2784,15 @@ function NewPlanSheet({ close, open }: { close: () => void; open: (o: Overlay) =
     { kind: 'fixed', title: 'Fixed', body: 'Lock for 90 days at a higher rate', icon: Lock, color: '#760A81', pastel: '#F4CCF9' },
     { kind: 'target', title: 'Target', body: 'Save toward a date and amount', icon: Target, color: '#06720C', pastel: '#C3F3C6' },
   ];
+
+  const applyPreset = (p: GoalPreset) => {
+    setKind(p.kind);
+    setName(p.name);
+    setInitial(p.initial);
+    setTarget(p.target ?? '500000');
+    setMonthly(p.monthly ?? '25000');
+    setPreset(p.label);
+  };
 
   const run = async () => {
     setError('');
@@ -2808,6 +2836,22 @@ function NewPlanSheet({ close, open }: { close: () => void; open: (o: Overlay) =
         />
       ) : (
       <form className="newplan-form" onSubmit={submit}>
+        <div className="goal-presets">
+          <span className="goal-presets-label">Start from a goal</span>
+          <div className="chips" role="group" aria-label="Goal presets">
+            {goalPresets.map((p) => (
+              <button
+                key={p.label}
+                type="button"
+                className={`chip ${preset === p.label ? 'active' : ''}`}
+                aria-pressed={preset === p.label}
+                onClick={() => applyPreset(p)}
+              >
+                {p.label}
+              </button>
+            ))}
+          </div>
+        </div>
         <div className="kind-grid">
           {kinds.map(({ kind: k, title, body, icon: Icon, color, pastel }) => (
             <button
@@ -2815,7 +2859,10 @@ function NewPlanSheet({ close, open }: { close: () => void; open: (o: Overlay) =
               type="button"
               className={`kind-card ${kind === k ? 'active' : ''}`}
               style={{ '--plan-tint': pastel } as CSSProperties}
-              onClick={() => setKind(k)}
+              onClick={() => {
+                setKind(k);
+                setPreset('');
+              }}
               aria-pressed={kind === k}
             >
               <span className="plan-icon" style={{ background: kind === k ? color : pastel, color: kind === k ? '#fff' : color }}>
@@ -2829,7 +2876,15 @@ function NewPlanSheet({ close, open }: { close: () => void; open: (o: Overlay) =
 
         <label className="field">
           <span>Plan name</span>
-          <input value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. July rent" maxLength={32} />
+          <input
+            value={name}
+            onChange={(e) => {
+              setName(e.target.value);
+              setPreset('');
+            }}
+            placeholder="e.g. July rent"
+            maxLength={32}
+          />
         </label>
         <label className="field">
           <span>Start with</span>
@@ -2838,7 +2893,10 @@ function NewPlanSheet({ close, open }: { close: () => void; open: (o: Overlay) =
             <input
               inputMode="numeric"
               value={initial}
-              onChange={(e) => setInitial(e.target.value.replace(/\D/g, ''))}
+              onChange={(e) => {
+                setInitial(e.target.value.replace(/\D/g, ''));
+                setPreset('');
+              }}
               placeholder="50000"
             />
           </div>
@@ -2852,7 +2910,10 @@ function NewPlanSheet({ close, open }: { close: () => void; open: (o: Overlay) =
                 <input
                   inputMode="numeric"
                   value={target}
-                  onChange={(e) => setTarget(e.target.value.replace(/\D/g, ''))}
+                  onChange={(e) => {
+                    setTarget(e.target.value.replace(/\D/g, ''));
+                    setPreset('');
+                  }}
                   placeholder="500000"
                 />
               </div>
@@ -2864,7 +2925,10 @@ function NewPlanSheet({ close, open }: { close: () => void; open: (o: Overlay) =
                 <input
                   inputMode="numeric"
                   value={monthly}
-                  onChange={(e) => setMonthly(e.target.value.replace(/\D/g, ''))}
+                  onChange={(e) => {
+                    setMonthly(e.target.value.replace(/\D/g, ''));
+                    setPreset('');
+                  }}
                   placeholder="25000"
                 />
               </div>
@@ -2872,7 +2936,7 @@ function NewPlanSheet({ close, open }: { close: () => void; open: (o: Overlay) =
           </div>
         )}
         <p className="help">
-          Plans open from ₦500; top-ups run ₦1,000–₦500,000. Wallet balance:{' '}
+          Plans open from ₦500; top-ups run from ₦1,000 to ₦500,000 and above. Wallet balance:{' '}
           {maskAmount(s.prefs.hideBalance, formatNgn(s.walletNgnKobo))}. The starting amount moves from your wallet.
         </p>
         {error && <p className="form-error">{error}</p>}

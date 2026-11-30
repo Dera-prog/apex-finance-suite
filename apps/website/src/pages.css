@@ -887,6 +887,91 @@
   color: #fff;
 }
 
+/* who it's for */
+
+.audience-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 44px;
+}
+
+.audience-card {
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+  border-radius: 24px;
+  border: 1px solid var(--site-line);
+  background: #fff;
+  color: var(--site-ink);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.audience-card:hover {
+  transform: translateY(-3px);
+  border-color: #cfd9ec;
+  box-shadow: 0 26px 50px -34px rgba(11, 21, 51, 0.4);
+}
+
+.audience-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  background: var(--site-cream);
+  color: var(--blue-600);
+}
+
+.audience-card.purple .audience-icon,
+.audience-panel .audience-icon.purple {
+  background: #f7ecfb;
+  color: var(--purple-700);
+}
+
+.audience-panel .audience-icon {
+  margin-bottom: 16px;
+}
+
+.audience-card h3 {
+  margin-top: 16px;
+  font-size: 21px;
+  letter-spacing: -0.03em;
+}
+
+.audience-card p {
+  margin-top: 8px;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--site-muted);
+}
+
+.trade-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 16px;
+}
+
+.audience-card .trade-chips {
+  margin-top: auto;
+  padding-top: 18px;
+}
+
+.trade-chips span {
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--site-line);
+  background: var(--site-cream);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--site-ink);
+}
+
+.answer-card h3 {
+  margin-top: 12px;
+}
+
 .page-cta h2 {
   font-size: clamp(30px, 4vw, 48px);
   letter-spacing: -0.04em;
@@ -1001,6 +1086,9 @@
   }
   .detail-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+  .audience-grid {
+    grid-template-columns: 1fr;
   }
   .spec-row,
   .compact-table .spec-row,

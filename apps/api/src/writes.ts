@@ -18,8 +18,7 @@ import { LEDGER_OWNER } from './env.js';
 const MIN_MOVE = 10_000; // ₦100
 const MIN_TRANSFER = 5_000; // ₦50
 const MIN_PLAN_OPENING = 50_000; // ₦500
-const MIN_PLAN_TOPUP = 100_000; // ₦1,000
-const MAX_PLAN_TOPUP = 50_000_000; // ₦500,000
+const MIN_PLAN_TOPUP = 100_000; // ₦1,000 (no upper cap on a plan top-up)
 const MAX_DEPOSIT = 1_000_000_000; // ₦10,000,000
 const TRADE_FEE_PERCENT = 1.5;
 
@@ -79,9 +78,6 @@ const checkedPlanTopUp = (value: unknown): number => {
   const amount = toAmount(value);
   if (amount < MIN_PLAN_TOPUP) {
     throw new LedgerError('amount_below_minimum', 400, `Enter at least ${formatNgn(roundMinor(MIN_PLAN_TOPUP))}.`);
-  }
-  if (amount > MAX_PLAN_TOPUP) {
-    throw new LedgerError('amount_above_limit', 400, `A single top-up is capped at ${formatNgn(roundMinor(MAX_PLAN_TOPUP))}.`);
   }
   return amount;
 };
@@ -365,9 +361,6 @@ export async function openPlan(input: OpenPlanRequest, owner = LEDGER_OWNER, cli
     }
     if (monthly !== undefined && monthly < MIN_PLAN_TOPUP) {
       throw new LedgerError('amount_below_minimum', 400, `Monthly auto-save must be at least ${formatNgn(roundMinor(MIN_PLAN_TOPUP))}.`);
-    }
-    if (monthly !== undefined && monthly > MAX_PLAN_TOPUP) {
-      throw new LedgerError('amount_above_limit', 400, `Monthly auto-save is capped at ${formatNgn(roundMinor(MAX_PLAN_TOPUP))}.`);
     }
   }
 

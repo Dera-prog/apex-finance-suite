@@ -664,6 +664,24 @@ function MoneyModal({ mode, onClose }: { mode: 'add' | 'withdraw' | 'transfer'; 
 
 /* ---------------- plan modals ---------------- */
 
+type GoalPreset = {
+  label: string;
+  name: string;
+  kind: PlanKind;
+  initial: string;
+  target?: string;
+  monthly?: string;
+};
+
+const goalPresets: GoalPreset[] = [
+  { label: 'Market restock', name: 'Market restock', kind: 'flexible', initial: '10000' },
+  { label: 'Keke repair', name: 'Keke repair fund', kind: 'target', initial: '5000', target: '150000', monthly: '15000' },
+  { label: 'Shop rent', name: 'Shop rent', kind: 'target', initial: '20000', target: '600000', monthly: '50000' },
+  { label: 'School fees', name: 'School fees', kind: 'target', initial: '10000', target: '250000', monthly: '25000' },
+  { label: 'Tailoring', name: 'Tailoring materials', kind: 'flexible', initial: '5000' },
+  { label: 'Poultry feed', name: 'Poultry feed', kind: 'target', initial: '10000', target: '200000', monthly: '30000' },
+];
+
 function NewPlanModal({ onClose }: { onClose: () => void }) {
   const store = useStore();
   const [name, setName] = useState('');
@@ -671,11 +689,21 @@ function NewPlanModal({ onClose }: { onClose: () => void }) {
   const [initial, setInitial] = useState('10000');
   const [target, setTarget] = useState('100000');
   const [monthly, setMonthly] = useState('10000');
+  const [preset, setPreset] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [reauth, setReauth] = useState(false);
 
   const rate = kind === 'fixed' ? 16 : kind === 'target' ? 14 : 12;
+
+  const applyPreset = (p: GoalPreset) => {
+    setKind(p.kind);
+    setName(p.name);
+    setInitial(p.initial);
+    setTarget(p.target ?? '100000');
+    setMonthly(p.monthly ?? '10000');
+    setPreset(p.label);
+  };
 
   const run = async () => {
     setError(null);
@@ -718,6 +746,22 @@ function NewPlanModal({ onClose }: { onClose: () => void }) {
         />
       ) : (
       <form onSubmit={submit}>
+        <div className="field">
+          <span className="field-label">Start from a goal</span>
+          <div className="goal-chips" role="group" aria-label="Goal presets">
+            {goalPresets.map((p) => (
+              <button
+                type="button"
+                key={p.label}
+                className={`goal-chip${preset === p.label ? ' on' : ''}`}
+                aria-pressed={preset === p.label}
+                onClick={() => applyPreset(p)}
+              >
+                {p.label}
+              </button>
+            ))}
+          </div>
+        </div>
         <div className="type-picker" role="radiogroup" aria-label="Plan type">
           {(['flexible', 'fixed', 'target'] as PlanKind[]).map((k) => (
             <button
@@ -726,7 +770,10 @@ function NewPlanModal({ onClose }: { onClose: () => void }) {
               role="radio"
               aria-checked={kind === k}
               className={kind === k ? 'on' : ''}
-              onClick={() => setKind(k)}
+              onClick={() => {
+                setKind(k);
+                setPreset('');
+              }}
             >
               {k === 'flexible' ? <Zap size={16} /> : k === 'fixed' ? <Lock size={16} /> : <Target size={16} />}
               {k === 'flexible' ? 'Flexible' : k === 'fixed' ? 'Fixed' : 'Target'}
@@ -741,7 +788,10 @@ function NewPlanModal({ onClose }: { onClose: () => void }) {
             id="plan-name"
             className="input"
             value={name}
-            onChange={(e) => setName(e.target.value)}
+            onChange={(e) => {
+              setName(e.target.value);
+              setPreset('');
+            }}
             placeholder={kind === 'fixed' ? 'e.g. Rent Reserve' : kind === 'target' ? 'e.g. New Laptop Fund' : 'e.g. Everyday Fund'}
           />
         </div>
@@ -754,7 +804,10 @@ function NewPlanModal({ onClose }: { onClose: () => void }) {
             className="input"
             inputMode="numeric"
             value={initial}
-            onChange={(e) => setInitial(e.target.value.replace(/[^\d]/g, ''))}
+            onChange={(e) => {
+              setInitial(e.target.value.replace(/[^\d]/g, ''));
+              setPreset('');
+            }}
           />
         </div>
         {kind === 'target' && (
@@ -768,19 +821,25 @@ function NewPlanModal({ onClose }: { onClose: () => void }) {
                 className="input"
                 inputMode="numeric"
                 value={target}
-                onChange={(e) => setTarget(e.target.value.replace(/[^\d]/g, ''))}
+                onChange={(e) => {
+                  setTarget(e.target.value.replace(/[^\d]/g, ''));
+                  setPreset('');
+                }}
               />
             </div>
             <div className="field">
               <label className="field-label" htmlFor="plan-monthly">
-                Monthly auto-save (₦1,000–₦500,000)
+                Monthly auto-save (from ₦1,000)
               </label>
               <input
                 id="plan-monthly"
                 className="input"
                 inputMode="numeric"
                 value={monthly}
-                onChange={(e) => setMonthly(e.target.value.replace(/[^\d]/g, ''))}
+                onChange={(e) => {
+                  setMonthly(e.target.value.replace(/[^\d]/g, ''));
+                  setPreset('');
+                }}
               />
             </div>
           </>
@@ -810,7 +869,8 @@ function NewPlanModal({ onClose }: { onClose: () => void }) {
           {busy ? 'Opening…' : 'Open plan'} <ArrowRight size={15} />
         </button>
         <p style={{ fontSize: 9.5, color: 'var(--ink-400)', marginTop: 10, textAlign: 'center' }}>
-          Rates are illustrative. Early access on fixed plans may forfeit interest.
+          Rates are illustrative. Early access on fixed plans may forfeit interest. Money moves only after
+          your PIN or device confirmation.
         </p>
       </form>
       )}
@@ -889,7 +949,7 @@ function PlanMoneyModal({
       <form onSubmit={submit}>
         <AmountField value={amount} onChange={setAmount} />
         {mode === 'deposit' && <QuickAmounts onPick={setAmount} />}
-        {mode === 'deposit' && <p className="muted-note">Top-ups run from ₦1,000 to ₦500,000.</p>}
+        {mode === 'deposit' && <p className="muted-note">Top-ups run from ₦1,000 to ₦500,000 and above.</p>}
         <div className="preview">
           <div className="preview-row">
             <span>Wallet available</span>

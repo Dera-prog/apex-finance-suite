@@ -127,7 +127,7 @@ export default function ProductsPage() {
           </div>
           <Note>
             Rates, tenors and early-access rules in this concept are illustrative. In the working build,
-            plans open from ₦500 and each top-up runs between ₦1,000 and ₦500,000. A live product would
+            plans open from ₦500 and each top-up runs from ₦1,000 to ₦500,000 and above. A live product would
             publish the final terms agreed with its licensed partners before accepting deposits.
           </Note>
         </div>

@@ -2314,6 +2314,23 @@ button {
   pointer-events: none;
 }
 
+.goal-presets {
+  display: grid;
+  gap: 7px;
+}
+
+.goal-presets-label {
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-400);
+}
+
+.goal-presets .chips {
+  padding: 0;
+}
+
 .kind-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

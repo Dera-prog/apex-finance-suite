@@ -18,7 +18,9 @@ import {
   Send,
   ShieldCheck,
   Smartphone,
+  Store,
   Target,
+  Users,
   Wallet,
   X,
   Zap,
@@ -33,6 +35,7 @@ import HowPage from './pages/HowPage';
 import SecurityPage from './pages/SecurityPage';
 import PricingPage from './pages/PricingPage';
 import FaqPage from './pages/FaqPage';
+import WhoItsForPage from './pages/WhoItsForPage';
 import './styles.css';
 import './pages.css';
 
@@ -74,6 +77,7 @@ function useReveal(key: string) {
 }
 
 const navLinks = [
+  { to: '/who-its-for', label: "Who it's for" },
   { to: '/products', label: 'Products' },
   { to: '/how-it-works', label: 'How it works' },
   { to: '/security', label: 'Security' },
@@ -535,6 +539,13 @@ function Products() {
 
 const detailPages = [
   {
+    to: '/who-its-for',
+    tone: 'blue',
+    icon: <Users size={20} />,
+    title: "Who it's for",
+    copy: 'The two groups Apex is designed for, the money jobs they bring, and the confidence each stage is meant to build.',
+  },
+  {
     to: '/products',
     tone: 'blue',
     icon: <Wallet size={20} />,
@@ -580,7 +591,7 @@ function Explore() {
             eyebrow="Go deeper"
             title={
               <>
-                Five pages. <em>All the detail.</em>
+                Six pages. <em>All the detail.</em>
               </>
             }
             copy="Each part of the product has its own page. Rules, fees and limits in full — not a slogan standing in for a policy."
@@ -806,6 +817,7 @@ function Footer() {
           </div>
           <div className="footer-col">
             <h3>Product</h3>
+            <Link to="/who-its-for">Who it's for</Link>
             <Link to="/products#savings">Savings</Link>
             <Link to="/products#wallet">Wallet &amp; transfers</Link>
             <Link to="/products#invest">Invest</Link>
@@ -858,6 +870,11 @@ const pageMeta: Record<string, { title: string; description: string }> = {
     description:
       'Apex Finance brings savings, wallet and beginner-friendly share investing into one simple, transparent app. Nigeria-first.',
   },
+  '/who-its-for': {
+    title: "Who it's for — individuals and roadside shops | Apex Finance",
+    description:
+      'Apex Finance is designed for salary earners, keke and okada riders, market traders, mechanics, mallams, provision shops, hair dressers, tailors and poultry sellers.',
+  },
   '/products': {
     title: 'Products — savings, wallet and share investing | Apex Finance',
     description:
@@ -885,12 +902,71 @@ const pageMeta: Record<string, { title: string; description: string }> = {
   },
 };
 
+function Audience() {
+  const groups = [
+    {
+      to: '/who-its-for#individuals',
+      icon: <Users size={20} />,
+      tone: 'blue',
+      title: 'Individuals',
+      copy: 'People with a pay day or a daily hustle — money in small amounts, often leaving the same day.',
+      trades: ['Salary earners', 'Keke + okada riders', 'Market traders', 'Mechanics'],
+    },
+    {
+      to: '/who-its-for#shops',
+      icon: <Store size={20} />,
+      tone: 'purple',
+      title: 'Roadside shop owners',
+      copy: 'Trade that runs from a shop, a stall or the front of a house, with stock, rent and fees in one pocket.',
+      trades: ['Mallams + abokis', 'Provision shops', 'Hair dressers', 'Tailors', 'Poultry sellers'],
+    },
+  ];
+
+  return (
+    <section className="section" id="who">
+      <div className="wrap">
+        <div className="section-head-row">
+          <SectionHead
+            eyebrow="Who it's for"
+            title={
+              <>
+                Built for the daily hustle. <em>Not the boardroom.</em>
+              </>
+            }
+            copy="Apex is built for salary earners, keke and okada riders, market traders and mechanics — and for the roadside shops run by mallams, provision sellers, hair dressers, tailors and poultry sellers."
+          />
+        </div>
+        <div className="audience-grid">
+          {groups.map((group) => (
+            <Link className={`audience-card ${group.tone} reveal`} to={group.to} key={group.title}>
+              <span className="audience-icon">{group.icon}</span>
+              <h3>{group.title}</h3>
+              <p>{group.copy}</p>
+              <div className="trade-chips">
+                {group.trades.map((trade) => (
+                  <span key={trade}>{trade}</span>
+                ))}
+              </div>
+            </Link>
+          ))}
+        </div>
+        <div className="section-more">
+          <Link className="btn btn-ghost" to="/who-its-for">
+            See what each group needs <ArrowRight size={15} />
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Home() {
   return (
     <>
       <Hero />
       <Strip />
       <Products />
+      <Audience />
       <DesktopBand />
       <Explore />
       <Install />
@@ -927,6 +1003,8 @@ function Route({ path }: { path: string }) {
   switch (path) {
     case '/':
       return <Home />;
+    case '/who-its-for':
+      return <WhoItsForPage />;
     case '/products':
       return <ProductsPage />;
     case '/how-it-works':

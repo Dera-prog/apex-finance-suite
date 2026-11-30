@@ -3,18 +3,18 @@ import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
-  Briefcase,
+  Bike,
   Check,
   CircleAlert,
   FileCheck,
   Fingerprint,
-  LineChart,
   Lock,
   Plus,
   Quote,
   RefreshCw,
   ShieldCheck,
   Sparkles,
+  Store,
   Target,
   TrendingUp,
   User,
@@ -98,8 +98,9 @@ function Hero() {
           </h1>
           <p className="cs-hero-lede">
             Apex Finance brings savings, payments and first-time share investing into one
-            mobile-first product — then extends the same money model to desktop and web. This is
-            how a 10-page PRD and a two-flow Figma file became one coherent, shippable system.
+            mobile-first product for salary earners, market traders, riders and roadside shops —
+            then extends the same money model to desktop and web. This is how a 10-page PRD and a
+            two-flow Figma file became one coherent, shippable system.
           </p>
           <div className="cs-hero-actions">
             <a className="btn btn-primary" href="#brief">
@@ -366,40 +367,34 @@ function Problem() {
 
 const personas = [
   {
-    icon: Briefcase,
-    name: 'Salary Earner',
-    role: 'Regular pay cycle · cautious beginner',
-    quote: '“I want my salary to do something before I spend it.”',
+    icon: Bike,
+    name: 'Individuals',
+    role: 'Pay day or daily hustle',
+    trades: ['Salary earners', 'Keke riders', 'Okada riders', 'Market men and women', 'Fish + pepper sellers', 'Mechanics'],
+    quote: '“I want to keep something from today before tomorrow takes it.”',
     needs: [
-      'Automate savings on payday',
-      'Lock rent money for a known tenure',
-      'Know exactly when funds become available',
+      'Set aside a small amount on pay day or market day',
+      'Keep a repair fund so a breakdown is not a loan',
+      'Restock or refuel without touching rent money',
+      'Buy a first share in a company they already know',
     ],
-    implication: 'Default to auto-save; put maturity dates and early-access rules on the plan card.',
+    implication:
+      'Open plans from ₦500, top-ups from ₦1,000 upward with no ceiling, and preset goals for bike repair and market restock.',
   },
   {
-    icon: Wallet,
-    name: 'Freelancer / SME Owner',
-    role: 'Irregular income · cash-flow aware',
-    quote: '“Some months are heavy. Some are thin.”',
+    icon: Store,
+    name: 'Roadside shop owners',
+    role: 'One pocket, many jobs',
+    trades: ['Mallams + abokis', 'Provision shops', 'Hair dressers', 'Tailors', 'Poultry sellers'],
+    quote: '“Stock money, rent money and school fees cannot live in the same pocket.”',
     needs: [
-      'Deposit whenever money lands',
-      'See cash flow across wallets',
-      'Pause auto-save without confusion',
+      'Separate pots for stock, rent and school fees',
+      'Progress toward restock day they can see',
+      'A lock that keeps rent money out of reach',
+      'A small reserve for a slow week',
     ],
-    implication: 'Make flexible savings the default; make pausing a first-class state, not a buried setting.',
-  },
-  {
-    icon: LineChart,
-    name: 'First-Time Investor',
-    role: 'Small capital · needs confidence',
-    quote: '“I’ve heard about shares. I don’t want to lose money I can’t explain.”',
-    needs: [
-      'Company information in plain language',
-      'Clear prices, timestamps and fees',
-      'A confirmation they can show someone',
-    ],
-    implication: 'Ship order previews, delayed-price labels and risk language before the first trade.',
+    implication:
+      'Preset plans for shop rent, school fees, tailoring materials and poultry feed, with progress stated on every plan card.',
   },
 ];
 
@@ -411,10 +406,10 @@ function Personas() {
           num="03 — Who it’s for"
           title={
             <>
-              Three money rhythms. <em>One</em> interface.
+              Two worlds. <em>One</em> interface.
             </>
           }
-          lede="The PRD defined three primary personas. I translated each into a concrete design implication rather than a marketing stereotype."
+          lede="The audience is not the office worker with a brokerage account. It is a salary earner, a keke or okada rider, a market trader, a mechanic — and the mallam, provision seller, hair dresser, tailor or poultry seller running a shop from the roadside. Each need became a concrete design decision."
         />
         <div className="cs-personas">
           {personas.map((p) => (
@@ -427,6 +422,11 @@ function Personas() {
                   <h3>{p.name}</h3>
                   <small>{p.role}</small>
                 </div>
+              </div>
+              <div className="cs-persona-trades">
+                {p.trades.map((trade) => (
+                  <span key={trade}>{trade}</span>
+                ))}
               </div>
               <blockquote>{p.quote}</blockquote>
               <ul>
@@ -442,6 +442,12 @@ function Personas() {
               </div>
             </article>
           ))}
+        </div>
+        <div className="cs-audience-strip reveal">
+          <b>Same goal for both groups</b>
+          <span>Save money</span>
+          <span>Invest in Nigerian and US shares</span>
+          <span>Build confidence</span>
         </div>
       </div>
     </section>
@@ -939,7 +945,7 @@ function DeepDive() {
         ['Blue', 'Flexible savings: movement and access. Rate and withdrawal rules are shown on the plan.'],
         ['Purple', 'Fixed deposits: time. Maturity date, early-access rules and projected payout before confirmation.'],
         ['Green', 'Targets: progress. Remaining amount, auto-save schedule and pause controls in one place.'],
-        ['Amounts', 'Open from ₦500; top-ups run ₦1,000–₦500,000. Limits sit in the create and top-up sheets, so a refusal should be the exception.'],
+        ['Amounts', 'Open from ₦500; top-ups run from ₦1,000 to ₦500,000 and above. Limits sit in the create and top-up sheets, so a refusal should be the exception.'],
         ['Empty states', 'No plan yet is not a dead end: the create flow is the primary action, with product explanations.'],
       ],
     },

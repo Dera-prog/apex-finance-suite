@@ -156,8 +156,8 @@ export default function PricingPage() {
             schedules depend on the partner bank and would be published in the app before a deposit.
           </Note>
           <p className="page-body">
-            Plan amounts in the working build: open a plan from ₦500, then top up between ₦1,000 and
-            ₦500,000 per payment. Auto-save follows the same range.
+            Plan amounts in the working build: open a plan from ₦500, then top up from ₦1,000 to
+            ₦500,000 and above per payment. Auto-save starts at ₦1,000.
           </p>
         </div>
       </section>

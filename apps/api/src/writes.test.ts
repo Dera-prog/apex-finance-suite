@@ -231,12 +231,14 @@ test('funding refuses an unknown plan and a wallet that cannot cover it', async 
   });
 });
 
-test('a top-up stays between ₦1,000 and ₦500,000', async () => {
+test('a top-up starts at ₦1,000 and has no upper ceiling', async () => {
   await inLedger(async (client) => {
     await rejects(fundPlan(planId, { amountMinor: 99_999 }, owner, client), 'amount_below_minimum');
-    await rejects(fundPlan(planId, { amountMinor: 50_000_001 }, owner, client), 'amount_above_limit');
+    await deposit({ amountMinor: 60_000_000, reference: 'TEST-DEP-TOPUP' }, owner, client);
+    await fundPlan(planId, { amountMinor: 50_000_001, reference: 'TEST-TOPUP-BIG' }, owner, client);
+    assert.equal(await balance(client, `plan:${planId}`), 50_000_001);
     await fundPlan(planId, { amountMinor: 100_000 }, owner, client);
-    assert.equal(await balance(client, `plan:${planId}`), 100_000);
+    assert.equal(await balance(client, `plan:${planId}`), 50_100_001);
   });
 });
 
@@ -316,15 +318,17 @@ test('opening a plan rejects bad kinds, names and amounts', async () => {
       openPlan({ name: 'Low auto-save', kind: 'target', initialMinor: 200_000, targetMinor: 2_000_000, monthlyMinor: 99_999 }, owner, client),
       'amount_below_minimum',
     );
-    await rejects(
-      openPlan({ name: 'High auto-save', kind: 'target', initialMinor: 200_000, targetMinor: 2_000_000, monthlyMinor: 50_000_001 }, owner, client),
-      'amount_above_limit',
+    const bigMonthly = await openPlan(
+      { name: 'High auto-save', kind: 'target', initialMinor: 200_000, targetMinor: 2_000_000, monthlyMinor: 50_000_001 },
+      owner,
+      client,
     );
+    assert.ok(bigMonthly.planId);
     await rejects(
       openPlan({ name: 'Too big', kind: 'fixed', initialMinor: 5_100_000 }, owner, client),
       'insufficient_wallet',
     );
-    assert.equal(await balance(client, 'wallet:NGN'), 5_000_000);
+    assert.equal(await balance(client, 'wallet:NGN'), 4_800_000);
   });
 });
 

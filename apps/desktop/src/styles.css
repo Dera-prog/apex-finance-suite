@@ -1485,6 +1485,36 @@
   box-shadow: 0 2px 6px rgba(11, 21, 51, 0.08);
 }
 
+.goal-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 7px;
+}
+
+.goal-chip {
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid #e7ebf2;
+  background: #fff;
+  font-size: 10.5px;
+  font-weight: 750;
+  color: var(--ink-600);
+}
+
+.goal-chip:hover {
+  border-color: var(--blue-600);
+  background: #f6f9ff;
+  color: var(--blue-700);
+}
+
+.goal-chip.on {
+  border-color: var(--blue-600);
+  background: #f6f9ff;
+  color: var(--blue-700);
+  box-shadow: 0 0 0 3px rgba(29, 82, 206, 0.09);
+}
+
 .type-picker {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -3085,6 +3115,7 @@ html[data-theme='dark'] .modal,
 html[data-theme='dark'] .pop,
 html[data-theme='dark'] .auth-card,
 html[data-theme='dark'] .chip,
+html[data-theme='dark'] .goal-chip,
 html[data-theme='dark'] .type-picker button,
 html[data-theme='dark'] .empty-card {
   background: var(--white);
