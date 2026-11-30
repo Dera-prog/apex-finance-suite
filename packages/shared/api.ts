@@ -69,6 +69,8 @@ export type MobileStateResponse = {
   txns: TxnDto[];
   notifications: Notification[];
   banks: Bank[];
+  /** Off for accounts that must not present funding or withdrawal actions. */
+  paymentsEnabled?: boolean;
 };
 
 export type HealthResponse = {

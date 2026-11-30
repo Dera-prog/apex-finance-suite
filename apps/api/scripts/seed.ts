@@ -1,13 +1,13 @@
 import pg from 'pg';
 import { txnCurrency } from '../../../packages/shared/api.js';
-import { demoMobileState } from '../../../packages/shared/demo-state.js';
+import { personaState } from '../../../packages/shared/personas.js';
 import { scriptDatabaseUrl } from './database-url.js';
 
 const { Client } = pg;
 
 const owner = (process.env.LEDGER_OWNER ?? 'demo').trim();
 const scope = (process.env.SEED_SCOPE ?? 'all').trim();
-const state = demoMobileState();
+const state = personaState(owner);
 
 type Posting = { account: string; currency: 'NGN' | 'USD'; amountMinor: number };
 

@@ -48,6 +48,7 @@ import {
 } from '@shared/data';
 import type { Bank, PlanKind, Stock, Txn } from '@shared/data';
 import type { PlanDto, TxnDto } from '@shared/api';
+import { demoPersonas, personaForPhone } from '@shared/personas';
 import { abs, add, formatNgn, formatUsd, parseNgn, pctOf, sub, sum, times, toMinor } from '@shared/money';
 import type { Minor } from '@shared/money';
 import { hasStoredSession, StoreProvider, useStore } from './store';
@@ -1256,6 +1257,13 @@ function Overview({
     color: '#B54708',
     icon: <Sparkles size={15} />,
   });
+  const journeyCopy = firstUs
+    ? 'From a first deposit to shares on two exchanges'
+    : firstNgx
+      ? 'From a first deposit to a first NGX holding'
+      : firstPlan
+        ? 'From a first deposit to a first savings plan'
+        : 'Every account starts with one small step';
 
   return (
     <div className="page page-enter">
@@ -1366,10 +1374,10 @@ function Overview({
       <div className="panel journey-panel">
         <div className="panel-head">
           <div>
-            <h2>Amanda’s journey</h2>
-            <p>From her first ₦500 deposit to shares on two exchanges</p>
+            <h2>{s.user.firstName}’s journey</h2>
+            <p>{journeyCopy}</p>
           </div>
-          <span className="journey-badge">Since Feb 2026</span>
+          <span className="journey-badge">Since {s.user.memberSince}</span>
         </div>
         <div className="journey">
           {journey.map((step) => (
@@ -3002,6 +3010,7 @@ function AuthFlow({
 
   if (stage === 'auth') {
     const signup = mode === 'signup';
+    const persona = personaForPhone(phone);
     return (
       <AuthLayout>
         <div className="auth-card">
@@ -3011,12 +3020,32 @@ function AuthFlow({
           <div className="auth-mark">
             <Logo size={38} />
           </div>
-          <h1>{signup ? 'Create your Apex account' : 'Welcome back, Amanda'}</h1>
+          <h1>{signup ? 'Create your Apex account' : (persona?.greeting ?? 'Welcome back, Amanda')}</h1>
           <p className="auth-sub">
             {signup
               ? 'Use a Nigerian number. We will send a six-digit code to confirm it.'
-              : 'Sign in with the phone number registered on your Apex account. Demo: 803 555 0147 opens the shared demo account; any other number gets its own.'}
+              : 'Sign in with the phone number registered on your Apex account. Demo numbers: 803 555 0147 Amanda · 0148 Debo · 0149 Praise · 0150 Muhammad.'}
           </p>
+          {!signup && (
+            <div className="persona-picker" role="group" aria-label="Demo accounts">
+              {demoPersonas.map((option) => {
+                const active = persona?.id === option.id;
+                return (
+                  <button
+                    key={option.id}
+                    type="button"
+                    className={`persona-chip${active ? ' active' : ''}`}
+                    aria-pressed={active}
+                    title={option.blurb}
+                    onClick={() => setPhone(option.phone.replace('+234 ', ''))}
+                  >
+                    <b>{option.firstName}</b>
+                    <span>{option.role}</span>
+                  </button>
+                );
+              })}
+            </div>
+          )}
           <form className="auth-form" onSubmit={submitAuth}>
             {signup && (
               <label className="auth-field">
@@ -3169,6 +3198,39 @@ function AuthFlow({
 
 /* ---------------- new-account overview ---------------- */
 
+function SavingsTicker() {
+  const messages = [
+    'Start your first save with just ₦500',
+    'Save small every market day — it adds up',
+    'Set a goal and let auto-save do the rest',
+  ];
+  return (
+    <aside className="savings-ticker" aria-label="Savings reminder">
+      <span className="ticker-label">
+        <Sparkles size={14} /> Save small
+      </span>
+      <div className="ticker-window">
+        <div className="ticker-track">
+          <div className="ticker-group">
+            {messages.map((message) => (
+              <span key={message} className="ticker-item">
+                {message}
+              </span>
+            ))}
+          </div>
+          <div className="ticker-group clone" aria-hidden="true">
+            {messages.map((message) => (
+              <span key={message} className="ticker-item">
+                {message}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </aside>
+  );
+}
+
 function NewOverview({
   open,
   go,
@@ -3222,22 +3284,26 @@ function NewOverview({
               <b>{masked(investValue)}</b>
             </div>
           </div>
-          <div className="ov-hero-actions">
-            <button type="button" className="btn btn-white btn-sm" onClick={() => open({ type: 'money', mode: 'add' })}>
-              <Plus size={14} /> Add money
-            </button>
-            <button
-              type="button"
-              className="btn btn-ghost btn-sm"
-              onClick={() => open({ type: 'money', mode: 'withdraw' })}
-            >
-              <Minus size={14} /> Withdraw
-            </button>
-          </div>
+          {s.paymentsEnabled !== false && (
+            <div className="ov-hero-actions">
+              <button type="button" className="btn btn-white btn-sm" onClick={() => open({ type: 'money', mode: 'add' })}>
+                <Plus size={14} /> Add money
+              </button>
+              <button
+                type="button"
+                className="btn btn-ghost btn-sm"
+                onClick={() => open({ type: 'money', mode: 'withdraw' })}
+              >
+                <Minus size={14} /> Withdraw
+              </button>
+            </div>
+          )}
         </div>
       </div>
 
       <SyncLine />
+
+      <SavingsTicker />
 
       {s.txns.length === 0 && (
         <div className="points-strip">
@@ -3246,7 +3312,11 @@ function NewOverview({
           </span>
           <div>
             <b>Welcome to Apex</b>
-            <span>Add money to activate savings and investing.</span>
+            <span>
+              {s.paymentsEnabled === false
+                ? 'Save your first ₦500 whenever you are ready.'
+                : 'Add money to activate savings and investing.'}
+            </span>
           </div>
           <button
             type="button"
@@ -3363,9 +3433,11 @@ function NewOverview({
               </span>
               <b>No activity yet</b>
               <p>Deposits, transfers and trades will appear here once you start moving money.</p>
-              <button type="button" className="btn btn-soft btn-sm" onClick={() => open({ type: 'money', mode: 'add' })}>
-                <Plus size={14} /> Add money
-              </button>
+              {s.paymentsEnabled !== false && (
+                <button type="button" className="btn btn-soft btn-sm" onClick={() => open({ type: 'money', mode: 'add' })}>
+                  <Plus size={14} /> Add money
+                </button>
+              )}
             </div>
           )}
         </div>

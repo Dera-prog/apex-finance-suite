@@ -6,6 +6,7 @@ import type {
   RequestCodeResponse,
   VerifyCodeRequest,
 } from '../../../packages/shared/api.js';
+import { personaForPhone } from '../../../packages/shared/personas.js';
 import { db } from './db.js';
 import { LEDGER_OWNER } from './env.js';
 import { readLedgerState } from './ledger.js';
@@ -230,6 +231,12 @@ export async function signOut(token: string): Promise<void> {
 async function ownerForPhone(query: Query, phone: string): Promise<string> {
   const known = await query.query<{ owner_id: string }>('select owner_id from users where phone = $1', [phone]);
   if (known.rows[0]) return known.rows[0].owner_id;
+
+  const persona = personaForPhone(phone);
+  if (persona) {
+    const seeded = await query.query('select 1 from profiles where owner_id = $1', [persona.owner]);
+    if (seeded.rows.length > 0) return persona.owner;
+  }
 
   const demoOwner = await query.query<{ phone: string }>('select phone from profiles where owner_id = $1', [
     LEDGER_OWNER,

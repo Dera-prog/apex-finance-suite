@@ -41,6 +41,7 @@ import { longDate, marketMovers, ngn as quoteNgn, pct, relativeTime, shortDate, 
 import { abs, add, compactNgn, formatNgn, formatPlain, formatUsd, parseNgn, pctOf, sub, sum, toMinor } from '@shared/money';
 import type { Minor } from '@shared/money';
 import type { PlanDto, TxnDto } from '@shared/api';
+import { demoPersonas, personaForPhone } from '@shared/personas';
 import type { CSSProperties } from 'react';
 import type { PlanKind } from '@shared/data';
 import { links, isLive } from '@shared/links';
@@ -710,6 +711,39 @@ function HomeScreen({
 /* New account home                                                    */
 /* ------------------------------------------------------------------ */
 
+function SavingsTicker() {
+  const messages = [
+    'Start your first save with just ₦500',
+    'Save small every market day — it adds up',
+    'Set a goal and let auto-save do the rest',
+  ];
+  return (
+    <aside className="savings-ticker" aria-label="Savings reminder">
+      <span className="ticker-label">
+        <Sparkles size={14} /> Save small
+      </span>
+      <div className="ticker-window">
+        <div className="ticker-track">
+          <div className="ticker-group">
+            {messages.map((message) => (
+              <span key={message} className="ticker-item">
+                {message}
+              </span>
+            ))}
+          </div>
+          <div className="ticker-group clone" aria-hidden="true">
+            {messages.map((message) => (
+              <span key={message} className="ticker-item">
+                {message}
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </aside>
+  );
+}
+
 function NewHome({
   open,
   goTab,
@@ -775,15 +809,19 @@ function NewHome({
             <b>{maskAmount(hide, money(investValue))}</b>
           </div>
         </div>
-        <div className="hero-actions">
-          <button className="hero-btn soft" onClick={() => open({ type: 'money', mode: 'add' })}>
-            <Plus size={17} /> Add money
-          </button>
-          <button className="hero-btn dark" onClick={() => open({ type: 'money', mode: 'withdraw' })}>
-            <Minus size={17} /> Withdraw
-          </button>
-        </div>
+        {s.paymentsEnabled !== false && (
+          <div className="hero-actions">
+            <button className="hero-btn soft" onClick={() => open({ type: 'money', mode: 'add' })}>
+              <Plus size={17} /> Add money
+            </button>
+            <button className="hero-btn dark" onClick={() => open({ type: 'money', mode: 'withdraw' })}>
+              <Minus size={17} /> Withdraw
+            </button>
+          </div>
+        )}
       </section>
+
+      <SavingsTicker />
 
       {s.txns.length === 0 && (
         <div className="points-strip">
@@ -792,7 +830,11 @@ function NewHome({
           </span>
           <div>
             <b>Welcome to Apex</b>
-            <span>Add money to activate savings and investing.</span>
+            <span>
+              {s.paymentsEnabled === false
+                ? 'Save your first ₦500 whenever you are ready.'
+                : 'Add money to activate savings and investing.'}
+            </span>
           </div>
           <button className="link-btn" onClick={() => open({ type: 'kyc' })}>
             Verify
@@ -1716,6 +1758,7 @@ function AuthFlow({
 
   if (stage === 'auth') {
     const signup = mode === 'signup';
+    const persona = personaForPhone(phone);
     return (
       <div className="auth theme-light">
         <button className="back" aria-label="Back" onClick={() => go('welcome')}>
@@ -1724,12 +1767,32 @@ function AuthFlow({
         <div className="auth-mark">
           <ApexMark size={46} />
         </div>
-        <h1>{signup ? 'Create your Apex account' : 'Welcome back, Amanda'}</h1>
+        <h1>{signup ? 'Create your Apex account' : (persona?.greeting ?? 'Welcome back, Amanda')}</h1>
         <p className="auth-sub">
           {signup
             ? 'Use a Nigerian number. We will send a six-digit code to confirm it.'
-            : 'Sign in with the phone number registered on your Apex account. Demo: 803 555 0147 opens the shared demo account; any other number gets its own.'}
+            : 'Sign in with the phone number registered on your Apex account. Demo numbers: 803 555 0147 Amanda · 0148 Debo · 0149 Praise · 0150 Muhammad.'}
         </p>
+        {!signup && (
+          <div className="persona-picker" role="group" aria-label="Demo accounts">
+            {demoPersonas.map((option) => {
+              const active = persona?.id === option.id;
+              return (
+                <button
+                  key={option.id}
+                  type="button"
+                  className={`persona-chip${active ? ' active' : ''}`}
+                  aria-pressed={active}
+                  title={option.blurb}
+                  onClick={() => setPhone(option.phone.replace('+234 ', ''))}
+                >
+                  <b>{option.firstName}</b>
+                  <span>{option.role}</span>
+                </button>
+              );
+            })}
+          </div>
+        )}
         <form className="auth-form" onSubmit={submitAuth}>
           {signup && (
             <label className="field">

@@ -3811,3 +3811,142 @@ html[data-theme='dark'] .kind-card.active {
   background: var(--blue-600);
   color: #fff;
 }
+
+/* persona picker on the sign-in screen */
+.persona-picker {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 16px 0 2px;
+}
+
+.persona-chip {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 9px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  background: #fff;
+  text-align: left;
+}
+
+.persona-chip b {
+  font-size: 12.5px;
+  color: #0f1b33;
+}
+
+.persona-chip span {
+  font-size: 9.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.persona-chip.active {
+  border-color: var(--blue-600);
+  background: #eef4ff;
+  box-shadow: inset 0 0 0 1px var(--blue-600);
+}
+
+/* scrolling savings reminder */
+.savings-ticker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 0 4px;
+  padding: 9px 12px;
+  border: 1px solid #d8e4fa;
+  border-radius: 14px;
+  background: #eef4ff;
+  overflow: hidden;
+}
+
+.ticker-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--blue-600);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ticker-window {
+  flex: 1;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
+}
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: savingsScroll 26s linear infinite;
+}
+
+.ticker-group {
+  display: flex;
+  gap: 30px;
+  padding-right: 30px;
+}
+
+.ticker-item {
+  font-size: 12.5px;
+  color: #334155;
+  white-space: nowrap;
+}
+
+.ticker-item::after {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-left: 30px;
+  border-radius: 50%;
+  background: #a9cbff;
+  vertical-align: middle;
+}
+
+.savings-ticker:active .ticker-track {
+  animation-play-state: paused;
+}
+
+@keyframes savingsScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+html[data-theme='dark'] .savings-ticker {
+  background: #0b1736;
+  border-color: #22345c;
+}
+
+html[data-theme='dark'] .ticker-label {
+  background: #12224a;
+  color: #9cc0ff;
+}
+
+html[data-theme='dark'] .ticker-item {
+  color: #c7d2e5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+    flex-wrap: wrap;
+  }
+
+  .ticker-group.clone {
+    display: none;
+  }
+}

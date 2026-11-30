@@ -18,6 +18,7 @@ import {
 } from '@shared/client';
 import type { MobileStateResponse, PlanDto, Profile as ApiProfile, TxnDto } from '@shared/api';
 import { demoMobileState } from '@shared/demo-state';
+import { personaForPhone, personaState } from '@shared/personas';
 import { add, formatNgn, neg, pctOf, roundMinor, sub, sum, times, toMinor } from '@shared/money';
 import type { Minor } from '@shared/money';
 
@@ -103,9 +104,14 @@ function seedPrefs(): Prefs {
   };
 }
 
+const bankNameOf = (state: Pick<MobileStateResponse, 'profile' | 'banks'>) => {
+  if (!state.profile.bankAccount || state.profile.bankAccount === 'None linked') return 'No bank linked';
+  return state.banks.find((bank) => bank.primary)?.name ?? user.bank;
+};
+
 const seed = (): DesktopState => {
   const base = demoMobileState();
-  return { ...base, profile: { ...base.profile, bank: user.bank }, ...seedPrefs() };
+  return { ...base, profile: { ...base.profile, bank: bankNameOf(base) }, ...seedPrefs() };
 };
 
 const freshAccount = (input: { name: string; email: string; phone: string }): DesktopState => {
@@ -221,7 +227,7 @@ type Store = DesktopState & {
   toggleBalance: () => void;
   reset: () => void;
   startFresh: (input: { name: string; email: string; phone: string }) => void;
-  signInDemo: () => void;
+  signInDemo: (phone?: string) => void;
   requestSignInCode: (phone: string) => Promise<SignInResult>;
   verifySignInCode: (input: VerifySignInInput) => Promise<{ ok: boolean; error?: string }>;
   reauthStart: (phone: string) => Promise<{ ok: boolean; challengeId?: string; devCode?: string; error?: string }>;
@@ -256,7 +262,7 @@ const SESSION_ENDED = 'Your session ended. Verify your phone to finish this acti
 /** Server responses replace balances, plans and history; device preferences stay local. */
 const adopt = (remote: MobileStateResponse) => (s: DesktopState): DesktopState => ({
   ...remote,
-  profile: { ...remote.profile, bank: user.bank },
+  profile: { ...remote.profile, bank: bankNameOf(remote) },
   ...prefsOf(s),
 });
 
@@ -400,6 +406,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       title: `Bank transfer from ${source}`,
       meta: 'Wallet funding · demo balance',
       amountKobo: amount,
+      currency: 'NGN',
       date: new Date().toISOString(),
       status: 'Completed',
       type: 'deposit',
@@ -435,6 +442,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       title: `Withdrawal to ${bankName}`,
       meta: 'Beneficiary bank · demo rails',
       amountKobo: neg(amount),
+      currency: 'NGN',
       date: new Date().toISOString(),
       status: 'Completed',
       type: 'withdrawal',
@@ -472,6 +480,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       title: `Transfer to ${recipient}`,
       meta: 'Apex wallet · demo rails',
       amountKobo: neg(amount),
+      currency: 'NGN',
       date: new Date().toISOString(),
       status: 'Completed',
       type: 'transfer',
@@ -545,6 +554,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       title: plan.name,
       meta: `${input.kind === 'fixed' ? 'Fixed' : input.kind === 'target' ? 'Target' : 'Flexible'} savings · plan opened`,
       amountKobo: neg(input.initial),
+      currency: 'NGN',
       date: now.toISOString(),
       status: 'Completed',
       type: 'savings',
@@ -590,6 +600,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       title: plan.name,
       meta: 'Savings top-up · from wallet',
       amountKobo: neg(amount),
+      currency: 'NGN',
       date: new Date().toISOString(),
       status: 'Completed',
       type: 'savings',
@@ -635,6 +646,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       title: plan.name,
       meta: 'Savings withdrawal · to wallet',
       amountKobo: amount,
+      currency: 'NGN',
       date: new Date().toISOString(),
       status: 'Completed',
       type: 'savings',
@@ -701,6 +713,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         title: `Bought ${units} ${symbol}`,
         meta: `Invest · ${stock.exchange} · fee ${formatNgn(fee, 2)}${isUsd ? ' · NGN equivalent' : ''}`,
         amountKobo: neg(isUsd ? times(DEMO_NGN_PER_USD, cost) : cost),
+        currency: isUsd ? 'USD' : 'NGN',
         date: new Date().toISOString(),
         status: 'Completed',
         type: 'invest',
@@ -748,6 +761,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       title: `Sold ${units} ${symbol}`,
       meta: `Invest · ${stock.exchange} · settled to ${stock.currency} wallet${isUsd ? ' · NGN equivalent' : ''}`,
       amountKobo: isUsd ? times(DEMO_NGN_PER_USD, proceeds) : proceeds,
+      currency: isUsd ? 'USD' : 'NGN',
       date: new Date().toISOString(),
       status: 'Completed',
       type: 'invest',
@@ -796,9 +810,20 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     notify('Account created. Add money to get started.');
   }, [notify]);
 
-  const signInDemo = useCallback(() => {
+  const signInDemo = useCallback((phone?: string) => {
+    const persona = personaForPhone(phone);
+    if (persona && persona.owner !== 'demo') {
+      const base = personaState(persona.owner);
+      setState((s) => ({
+        ...base,
+        profile: { ...base.profile, bank: bankNameOf(base) },
+        ...prefsOf(s),
+      }));
+      notify(persona.greeting);
+      return;
+    }
     setState((s) => ({ ...seed(), theme: s.theme }));
-    notify('Signed in to the demo account');
+    notify(persona?.greeting ?? 'Signed in to the demo account');
     void fetchRemoteState().then((remote) => {
       if (remote) applyRemote(remote);
     });
@@ -825,14 +850,17 @@ export function StoreProvider({ children }: { children: ReactNode }) {
           setSession({ token: outcome.auth.token });
           setState((s) => ({
             ...outcome.auth.state,
-            profile: { ...outcome.auth.state.profile, bank: user.bank },
+            profile: { ...outcome.auth.state.profile, bank: bankNameOf(outcome.auth.state) },
             ...prefsOf(s),
           }));
           setLastSyncedAt(Date.now());
+          const persona = personaForPhone(input.phone);
           notify(
-            input.mode === 'signup'
-              ? `Welcome to Apex${input.name ? `, ${input.name.trim().split(/\s+/)[0]}` : ''}`
-              : 'Welcome back',
+            persona
+              ? persona.greeting
+              : input.mode === 'signup'
+                ? `Welcome to Apex${input.name ? `, ${input.name.trim().split(/\s+/)[0]}` : ''}`
+                : 'Welcome back',
           );
           return { ok: true };
         }
@@ -842,7 +870,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       if (input.mode === 'signup') {
         startFresh({ name: input.name ?? '', email: input.email ?? '', phone: input.phone ?? '' });
       } else {
-        signInDemo();
+        signInDemo(input.phone);
       }
       return { ok: true };
     },
@@ -867,7 +895,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         setSession({ token: outcome.auth.token });
         setState((s) => ({
           ...outcome.auth.state,
-          profile: { ...outcome.auth.state.profile, bank: user.bank },
+          profile: { ...outcome.auth.state.profile, bank: bankNameOf(outcome.auth.state) },
           ...prefsOf(s),
         }));
         setLastSyncedAt(Date.now());

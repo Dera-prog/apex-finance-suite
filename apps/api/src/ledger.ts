@@ -1,7 +1,13 @@
-import { banks, notifications, stocks } from '../../../packages/shared/data.js';
+import { stocks } from '../../../packages/shared/data.js';
 import type { HoldingDto, MobileStateResponse, PlanDto, Profile, TxnDto } from '../../../packages/shared/api.js';
 import { txnCurrency } from '../../../packages/shared/api.js';
 import { roundMinor, toMinor } from '../../../packages/shared/money.js';
+import {
+  banksForOwner,
+  notificationsForOwner,
+  paymentsEnabledForOwner,
+  welcomeNotification,
+} from '../../../packages/shared/personas.js';
 import type { Minor } from '../../../packages/shared/money.js';
 import { db } from './db.js';
 import { LEDGER_OWNER } from './env.js';
@@ -168,19 +174,9 @@ export async function readLedgerState(owner = LEDGER_OWNER): Promise<MobileState
         }),
       ),
       holdings,
-      notifications: isNewAccount
-        ? [
-            {
-              id: 'nt-welcome',
-              title: 'Welcome to Apex',
-              body: 'Add money to activate your wallet and start saving or investing.',
-              time: new Date().toISOString(),
-              kind: 'kyc',
-              unread: true,
-            },
-          ]
-        : notifications.map((notification) => ({ ...notification })),
-      banks: isNewAccount ? [] : banks.map((bank) => ({ ...bank })),
+      notifications: isNewAccount ? [welcomeNotification()] : notificationsForOwner(owner),
+      banks: isNewAccount ? [] : banksForOwner(owner),
+      paymentsEnabled: paymentsEnabledForOwner(owner),
     } as MobileStateResponse;
   } catch (error) {
     console.error('ledger read failed', error);
