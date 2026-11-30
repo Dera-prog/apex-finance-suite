@@ -1722,7 +1722,7 @@ function AuthFlow({
         <div className="auth-mark">
           <ApexMark size={46} />
         </div>
-        <h1>{signup ? 'Create your Apex account' : 'Welcome back'}</h1>
+        <h1>{signup ? 'Create your Apex account' : 'Welcome back, Amanda'}</h1>
         <p className="auth-sub">
           {signup
             ? 'Use a Nigerian number. We will send a six-digit code to confirm it.'
