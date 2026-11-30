@@ -17,7 +17,9 @@ import { LEDGER_OWNER } from './env.js';
 /** The amount a client may move in one request, in minor units. */
 const MIN_MOVE = 10_000; // ₦100
 const MIN_TRANSFER = 5_000; // ₦50
-const MIN_PLAN_OPENING = 100_000; // ₦1,000
+const MIN_PLAN_OPENING = 50_000; // ₦500
+const MIN_PLAN_TOPUP = 100_000; // ₦1,000
+const MAX_PLAN_TOPUP = 50_000_000; // ₦500,000
 const MAX_DEPOSIT = 1_000_000_000; // ₦10,000,000
 const TRADE_FEE_PERCENT = 1.5;
 
@@ -70,6 +72,17 @@ const checkedAmount = (value: unknown, max = MAX_DEPOSIT, min = MIN_MOVE): numbe
     throw new LedgerError('amount_below_minimum', 400, `Enter at least ${formatNgn(roundMinor(min))}.`);
   }
   if (amount > max) throw new LedgerError('amount_above_limit', 400, 'Amount is above the ₦10,000,000 demo limit.');
+  return amount;
+};
+
+const checkedPlanTopUp = (value: unknown): number => {
+  const amount = toAmount(value);
+  if (amount < MIN_PLAN_TOPUP) {
+    throw new LedgerError('amount_below_minimum', 400, `Enter at least ${formatNgn(roundMinor(MIN_PLAN_TOPUP))}.`);
+  }
+  if (amount > MAX_PLAN_TOPUP) {
+    throw new LedgerError('amount_above_limit', 400, `A single top-up is capped at ${formatNgn(roundMinor(MAX_PLAN_TOPUP))}.`);
+  }
   return amount;
 };
 
@@ -350,8 +363,11 @@ export async function openPlan(input: OpenPlanRequest, owner = LEDGER_OWNER, cli
     if (target === undefined || target <= initial) {
       throw new LedgerError('invalid_plan', 400, 'A target must be higher than the starting amount.');
     }
-    if (monthly !== undefined && monthly < MIN_MOVE) {
-      throw new LedgerError('amount_below_minimum', 400, 'Monthly auto-save must be at least ₦100.');
+    if (monthly !== undefined && monthly < MIN_PLAN_TOPUP) {
+      throw new LedgerError('amount_below_minimum', 400, `Monthly auto-save must be at least ${formatNgn(roundMinor(MIN_PLAN_TOPUP))}.`);
+    }
+    if (monthly !== undefined && monthly > MAX_PLAN_TOPUP) {
+      throw new LedgerError('amount_above_limit', 400, `Monthly auto-save is capped at ${formatNgn(roundMinor(MAX_PLAN_TOPUP))}.`);
     }
   }
 
@@ -463,7 +479,7 @@ export async function withdrawPlan(
 }
 
 export async function fundPlan(planId: string, input: PlanFundRequest, owner = LEDGER_OWNER, client?: Query) {
-  const amount = checkedAmount(input.amountMinor);
+  const amount = checkedPlanTopUp(input.amountMinor);
 
   return withLedger(client, async (query) => {
     const plan = await query.query<{ id: string; name: string }>(

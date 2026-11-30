@@ -85,8 +85,8 @@ Every money action is a server write; the apps never hold balances of their own.
 | `POST /api/withdraw` | `{ amountMinor, bankName?, reference? }` | Debits the wallet to the payout account |
 | `POST /api/transfer` | `{ amountMinor, recipient?, tag?, reference? }` | Debits the wallet to the transfer account (minimum ₦50) |
 | `POST /api/trade` | `{ symbol, units, side, reference? }` | Buys or sells a position against the wallet |
-| `POST /api/plans` | `{ name, kind, initialMinor, targetMinor?, monthlyMinor?, reference? }` | Opens a plan and its ledger account, then funds it |
-| `POST /api/plans/:id/fund` | `{ amountMinor, reference? }` | Moves wallet money into a plan |
+| `POST /api/plans` | `{ name, kind, initialMinor, targetMinor?, monthlyMinor?, reference? }` | Opens a plan and its ledger account, then funds it (minimum starting amount ₦500; auto-save ₦1,000–₦500,000) |
+| `POST /api/plans/:id/fund` | `{ amountMinor, reference? }` | Moves wallet money into a plan (₦1,000–₦500,000 per top-up) |
 | `POST /api/plans/:id/withdraw` | `{ amountMinor, reference? }` | Moves plan money back to the wallet; fixed plans stay locked until maturity |
 
 Each returns the full `MobileStateResponse` after committing, takes an optional `reference` for idempotency, and answers failures with `{ error, message }` plus a 4xx/503 status. The desktop and mobile stores adopt that returned state, so a client device cannot invent a balance: a server rejection or an unreachable server ends the attempt with a message instead of a local edit.

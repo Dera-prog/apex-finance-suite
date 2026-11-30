@@ -59,7 +59,9 @@ export const hasStoredSession = () => loadSession() !== null;
 const MIN_DEPOSIT = toMinor(100);
 const MIN_TRANSFER = toMinor(50);
 const MAX_FUNDING = toMinor(10_000_000);
-const MIN_PLAN_OPENING = toMinor(1_000);
+const MIN_PLAN_OPENING = toMinor(500);
+const MIN_PLAN_TOPUP = toMinor(1_000);
+const MAX_PLAN_TOPUP = toMinor(500_000);
 const DEMO_NGN_PER_USD = 1600;
 
 const API_BASE = (import.meta.env.VITE_API_BASE ?? '').replace(/\/+$/, '');
@@ -483,7 +485,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     async (input) => {
       if (!input.name.trim()) return { ok: false, error: 'Give the plan a name.' };
       if (!Number.isInteger(input.initial) || input.initial < MIN_PLAN_OPENING) {
-        return { ok: false, error: 'Start with at least ₦1,000.' };
+        return { ok: false, error: 'Start with at least ₦500.' };
       }
       if (input.kind === 'target' && (!input.target || input.target <= input.initial)) {
         return { ok: false, error: 'A target must be higher than the starting amount.' };
@@ -569,7 +571,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     async (id, amount) => {
       const plan = state.plans.find((p) => p.id === id);
       if (!plan) return { ok: false, error: 'Plan not found.' };
-      if (!Number.isInteger(amount) || amount < MIN_DEPOSIT) return { ok: false, error: 'Enter at least ₦100.' };
+      if (!Number.isInteger(amount) || amount < MIN_PLAN_TOPUP) {
+        return { ok: false, error: 'Enter at least ₦1,000.' };
+      }
+      if (amount > MAX_PLAN_TOPUP) return { ok: false, error: 'A single top-up is capped at ₦500,000.' };
       if (amount > state.walletNgnKobo) return { ok: false, error: 'Your wallet does not have enough for this top-up.' };
       const ref = makeRef('SAV');
       const token = sessionRef.current?.token;

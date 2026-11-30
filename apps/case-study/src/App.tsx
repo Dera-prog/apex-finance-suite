@@ -939,6 +939,7 @@ function DeepDive() {
         ['Blue', 'Flexible savings: movement and access. Rate and withdrawal rules are shown on the plan.'],
         ['Purple', 'Fixed deposits: time. Maturity date, early-access rules and projected payout before confirmation.'],
         ['Green', 'Targets: progress. Remaining amount, auto-save schedule and pause controls in one place.'],
+        ['Amounts', 'Open from ₦500; top-ups run ₦1,000–₦500,000. Limits sit in the create and top-up sheets, so a refusal should be the exception.'],
         ['Empty states', 'No plan yet is not a dead end: the create flow is the primary action, with product explanations.'],
       ],
     },

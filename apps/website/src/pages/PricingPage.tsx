@@ -155,6 +155,10 @@ export default function PricingPage() {
             Interest examples are arithmetic illustrations, not offers. Final rates and crediting
             schedules depend on the partner bank and would be published in the app before a deposit.
           </Note>
+          <p className="page-body">
+            Plan amounts in the working build: open a plan from ₦500, then top up between ₦1,000 and
+            ₦500,000 per payment. Auto-save follows the same range.
+          </p>
         </div>
       </section>
 

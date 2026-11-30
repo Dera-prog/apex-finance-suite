@@ -747,7 +747,7 @@ function NewPlanModal({ onClose }: { onClose: () => void }) {
         </div>
         <div className="field">
           <label className="field-label" htmlFor="plan-initial">
-            Starting amount
+            Starting amount (from ₦500)
           </label>
           <input
             id="plan-initial"
@@ -773,7 +773,7 @@ function NewPlanModal({ onClose }: { onClose: () => void }) {
             </div>
             <div className="field">
               <label className="field-label" htmlFor="plan-monthly">
-                Monthly auto-save
+                Monthly auto-save (₦1,000–₦500,000)
               </label>
               <input
                 id="plan-monthly"
@@ -889,6 +889,7 @@ function PlanMoneyModal({
       <form onSubmit={submit}>
         <AmountField value={amount} onChange={setAmount} />
         {mode === 'deposit' && <QuickAmounts onPick={setAmount} />}
+        {mode === 'deposit' && <p className="muted-note">Top-ups run from ₦1,000 to ₦500,000.</p>}
         <div className="preview">
           <div className="preview-row">
             <span>Wallet available</span>

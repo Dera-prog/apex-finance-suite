@@ -231,6 +231,15 @@ test('funding refuses an unknown plan and a wallet that cannot cover it', async 
   });
 });
 
+test('a top-up stays between ₦1,000 and ₦500,000', async () => {
+  await inLedger(async (client) => {
+    await rejects(fundPlan(planId, { amountMinor: 99_999 }, owner, client), 'amount_below_minimum');
+    await rejects(fundPlan(planId, { amountMinor: 50_000_001 }, owner, client), 'amount_above_limit');
+    await fundPlan(planId, { amountMinor: 100_000 }, owner, client);
+    assert.equal(await balance(client, `plan:${planId}`), 100_000);
+  });
+});
+
 test('a withdrawal debits the wallet and cannot exceed the balance', async () => {
   await inLedger(async (client) => {
     await withdraw({ amountMinor: 250_000, bankName: 'Zenith Bank', reference: 'TEST-WDR-1' }, owner, client);
@@ -298,10 +307,18 @@ test('opening a plan creates its ledger account and moves the starting amount', 
 test('opening a plan rejects bad kinds, names and amounts', async () => {
   await inLedger(async (client) => {
     await rejects(openPlan({ name: '', kind: 'flexible', initialMinor: 200_000 }, owner, client), 'invalid_text');
-    await rejects(openPlan({ name: 'Too small', kind: 'flexible', initialMinor: 99_999 }, owner, client), 'amount_below_minimum');
+    await rejects(openPlan({ name: 'Too small', kind: 'flexible', initialMinor: 49_999 }, owner, client), 'amount_below_minimum');
     await rejects(
       openPlan({ name: 'Bad target', kind: 'target', initialMinor: 200_000, targetMinor: 100_000 }, owner, client),
       'invalid_plan',
+    );
+    await rejects(
+      openPlan({ name: 'Low auto-save', kind: 'target', initialMinor: 200_000, targetMinor: 2_000_000, monthlyMinor: 99_999 }, owner, client),
+      'amount_below_minimum',
+    );
+    await rejects(
+      openPlan({ name: 'High auto-save', kind: 'target', initialMinor: 200_000, targetMinor: 2_000_000, monthlyMinor: 50_000_001 }, owner, client),
+      'amount_above_limit',
     );
     await rejects(
       openPlan({ name: 'Too big', kind: 'fixed', initialMinor: 5_100_000 }, owner, client),

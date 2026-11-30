@@ -2697,6 +2697,7 @@ function MoneySheet({
         <p className="help">
           Available {mode === 'add' ? 'limit' : 'balance'}: {maskAmount(s.prefs.hideBalance, formatNgn(cfg.available))}
         </p>
+        {mode === 'plan-add' && <p className="help">Top-ups run from ₦1,000 to ₦500,000.</p>}
 
         {mode === 'transfer' ? (
           <label className="field">
@@ -2871,8 +2872,8 @@ function NewPlanSheet({ close, open }: { close: () => void; open: (o: Overlay) =
           </div>
         )}
         <p className="help">
-          Wallet balance: {maskAmount(s.prefs.hideBalance, formatNgn(s.walletNgnKobo))}. The starting amount moves from your
-          wallet.
+          Plans open from ₦500; top-ups run ₦1,000–₦500,000. Wallet balance:{' '}
+          {maskAmount(s.prefs.hideBalance, formatNgn(s.walletNgnKobo))}. The starting amount moves from your wallet.
         </p>
         {error && <p className="form-error">{error}</p>}
         <button className="btn btn-primary btn-block" type="submit" disabled={busy} aria-busy={busy}>
