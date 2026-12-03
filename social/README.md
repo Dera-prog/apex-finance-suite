@@ -10,11 +10,11 @@ Live case study: https://apex-finance-case-study.vercel.app/
 
 ```
 social/
-  linkedin/apex-case-study-carousel.pdf   8 pages · 1080×1350 · 3.3 MB
+  linkedin/thrift-savings-case-study-carousel.pdf   8 pages · 1080×1350 · 3.3 MB
   carousel/slide-01..08.png               1080×1350 (4:5)  — Instagram + PDF source
   x/x-01..05.png                          1600×900 (16:9)
   story/story-01.png                      1080×1920 (9:16)
-  og/apex-og-1200x630.png                 1200×630 (link preview)
+  og/thrift-savings-og-1200x630.png                 1200×630 (link preview)
   copy/linkedin.md                        post + first comment + alt text
   copy/instagram.md                       caption + story + alt text
   copy/x.md                               6-post thread + single-post variant
@@ -26,7 +26,7 @@ social/
 ## Post playbook
 
 ### LinkedIn — document carousel
-1. Start a post → **Add a document** → upload `linkedin/apex-case-study-carousel.pdf`.
+1. Start a post → **Add a document** → upload `linkedin/thrift-savings-case-study-carousel.pdf`.
 2. Name the document: `Thrift Savings — product case study`.
 3. Paste the body from `copy/linkedin.md`.
 4. Publish, then immediately add the **first comment** with the four links.
