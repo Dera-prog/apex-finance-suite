@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>User flows — Apex Finance</title>
-<meta name="description" content="Sign-in, funding, withdrawal, transfer, plan and investing flows for Apex Finance, including failure branches." />
+<title>User flows — Thrift Savings</title>
+<meta name="description" content="Sign-in, funding, withdrawal, transfer, plan and investing flows for Thrift Savings, including failure branches." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=Cascadia+Mono:wght@400;600&display=swap" rel="stylesheet" />
@@ -18,7 +18,7 @@
   <div class="kit-bar">
     <a class="kit-brand" href="index.html">
       <span class="kit-mark" aria-hidden="true"></span>
-      <span><b>Apex Finance</b><small>Design kit</small></span>
+      <span><b>Thrift Savings</b><small>Design kit</small></span>
     </a>
     <nav class="kit-nav" aria-label="Design kit">
       <a href="index.html">Overview</a>
@@ -65,7 +65,7 @@
         <b>Branches</b>
         <div class="row"><i>↳</i><span><b>Wrong or expired code:</b> cells shake once, inline "That code has expired. Request a new one." Timer resets to 0.</span></div>
         <div class="row"><i>↳</i><span><b>Rate limited (40 verifies / 10 min):</b> "Too many attempts. Try again in 4 minutes." Submit disabled, countdown visible.</span></div>
-        <div class="row"><i>↳</i><span><b>Offline:</b> "Could not reach the Apex server." Primary becomes "Try again"; the phone number is kept.</span></div>
+        <div class="row"><i>↳</i><span><b>Offline:</b> "Could not reach the Thrift Savings server." Primary becomes "Try again"; the phone number is kept.</span></div>
         <div class="row"><i>↳</i><span><b>No SMS provider configured (dev):</b> a dismissible hint shows the code in-app; production hides it.</span></div>
       </div>
     </article>
@@ -124,7 +124,7 @@
         <div><span class="tag muted">Instant</span> <span class="tag">No fee (demo)</span></div>
       </div>
       <div class="flow-track">
-        <div class="flow-step"><span class="num">1</span><div class="body"><b>Recipient</b><span>Phone or saved Apex contact; recent people first.</span></div></div>
+        <div class="flow-step"><span class="num">1</span><div class="body"><b>Recipient</b><span>Phone or saved Thrift Savings contact; recent people first.</span></div></div>
         <div class="flow-step"><span class="num">2</span><div class="body"><b>Amount + note</b><span>Optional note becomes the receipt description.</span></div></div>
         <div class="flow-step"><span class="num">3</span><div class="body"><b>Review</b><span>Recipient name, masked phone, amount, note.</span></div></div>
         <div class="flow-step"><span class="num">4</span><div class="body"><b>Post entry</b><span><code>POST /api/transfer</code> → <code>APX-TRF-…</code></span></div></div>
@@ -132,7 +132,7 @@
       </div>
       <div class="flow-branch">
         <b>Branches</b>
-        <div class="row"><i>↳</i><span><b>Recipient not found:</b> inline "We could not find an Apex account for that number." No balance change.</span></div>
+        <div class="row"><i>↳</i><span><b>Recipient not found:</b> inline "We could not find a Thrift Savings account for that number." No balance change.</span></div>
         <div class="row"><i>↳</i><span><b>Insufficient balance:</b> server message under the amount; review stays open.</span></div>
         <div class="row"><i>↳</i><span><b>Double tap / retry:</b> the submit button locks on first press; the same entry is not posted twice.</span></div>
       </div>
@@ -233,7 +233,7 @@
 </main>
 
 <footer class="kit-footer">
-  <span>Apex Finance design kit · <span data-year></span> · Built from the live product</span>
+  <span>Thrift Savings design kit · <span data-year></span> · Built from the live product</span>
   <span><a href="prototype.html">Prototype</a> · <a href="optimizations.html">Backlog</a></span>
 </footer>
 

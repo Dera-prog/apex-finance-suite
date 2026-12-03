@@ -88,7 +88,7 @@ export default function WhoItsForPage() {
             Built for the people who keep Nigeria <em>moving.</em>
           </>
         }
-        lede="Apex is designed for two kinds of everyday earners: individuals with a pay day or a daily hustle, and the shop owners doing business from the roadside. The goal is the same for both — save money, invest in Nigerian and US shares, and build the confidence to do it again next month."
+        lede="Thrift Savings is designed for two kinds of everyday earners: individuals with a pay day or a daily hustle, and the shop owners doing business from the roadside. The goal is the same for both — save money, invest in Nigerian and US shares, and build the confidence to do it again next month."
         chips={[
           { value: '2', label: 'groups of users' },
           { value: '₦500', label: 'to open a plan' },
@@ -168,7 +168,7 @@ export default function WhoItsForPage() {
                 Five jobs. <em>One account.</em>
               </>
             }
-            copy="These are the reasons the two groups open the app. Every one of them has a place in Apex — a plan, a target, or a share position."
+            copy="These are the reasons the two groups open the app. Every one of them has a place in Thrift Savings — a plan, a target, or a share position."
           />
           <div className="page-grid three">
             {jobs.map((job) => (
@@ -185,7 +185,7 @@ export default function WhoItsForPage() {
       <section className="page-section alt" id="answers">
         <div className="wrap">
           <SectionHead
-            eyebrow="How Apex answers"
+            eyebrow="How Thrift Savings answers"
             title={
               <>
                 Small amounts <em>welcome.</em>
@@ -218,7 +218,7 @@ export default function WhoItsForPage() {
                 Trust is built by <em>repetition.</em>
               </>
             }
-            copy="Nobody becomes confident about money in one screen. Apex repeats the same handful of signals until they are boring — and boring is the point."
+            copy="Nobody becomes confident about money in one screen. Thrift Savings repeats the same handful of signals until they are boring — and boring is the point."
           />
           <div className="page-grid four">
             {stages.map((stage) => (

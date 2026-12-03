@@ -64,7 +64,7 @@ Site → apex-finance-website.vercel.app
 **Images:** `x-01.png`, `x-02.png`, `x-03.png`, `x-04.png` (X allows four)
 
 ```text
-Designed and built Apex Finance end to end — savings, transfers and first-time shares for Nigeria.
+Designed and built Thrift Savings end to end — savings, transfers and first-time shares for Nigeria.
 
 Four live surfaces. One design system. Six weeks.
 
@@ -77,10 +77,10 @@ apex-finance-case-study.vercel.app
 
 ## Alt text
 
-- `x-01` — "Banking that grows with you" cover with the Apex mobile home screen.
+- `x-01` — "Banking that grows with you" cover with the Thrift Savings mobile home screen.
 - `x-02` — Two phone screens: the plan list and a fixed plan showing 16% p.a., maturity date and lock.
 - `x-03` — Send money sheet showing ₦0.00 fee and instant settlement before the send button.
-- `x-04` — Apex desktop workspace in deep royal-blue dark mode.
+- `x-04` — Thrift Savings desktop workspace in deep royal-blue dark mode.
 - `x-05` — Honest close: four live links and a note that the KPIs are proposed, not results.
 
 ---

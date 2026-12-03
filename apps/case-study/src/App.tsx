@@ -73,7 +73,7 @@ function Nav({ path }: { path: string }) {
   return (
     <header className="cs-nav" style={{ paddingTop: scrolled ? 10 : 16 }}>
       <div className="cs-nav-inner">
-        <Link to="/" aria-label="Apex Finance case study, back to the top">
+        <Link to="/" aria-label="Thrift Savings case study, back to the top">
           <Logo size={32} />
         </Link>
         <span className="cs-nav-tag">Case study · 2026</span>
@@ -106,7 +106,7 @@ function Hero() {
             <em>grows</em> with you.
           </h1>
           <p className="cs-hero-lede">
-            Apex Finance brings savings, payments and first-time share investing into one
+            Thrift Savings brings savings, payments and first-time share investing into one
             mobile-first product for salary earners, market traders, riders and roadside shops —
             then extends the same money model to desktop and web. This is how a 10-page PRD and a
             two-flow Figma file became one coherent, shippable system.
@@ -238,7 +238,7 @@ function Brief() {
               withdrawals and investments — leading to confusion, low trust and poor financial
               growth.”
             </blockquote>
-            <footer>Apex Finance PRD · §1.3 Problem statement</footer>
+            <footer>Thrift Savings PRD · §1.3 Problem statement</footer>
           </article>
           <article className="cs-info-card reveal">
             <h3>In the MVP</h3>
@@ -344,7 +344,7 @@ function Problem() {
             <ArrowRight size={16} />
           </div>
           <div className="cs-fragment-col after">
-            <h3>One Apex account</h3>
+            <h3>One Thrift Savings account</h3>
             <p>
               A wallet, three savings products and an investment portfolio behind one identity,
               one review pattern and one ledger. The user learns the product once.
@@ -829,7 +829,7 @@ function Surfaces() {
     {
       tag: '03 · Website',
       title: 'The trust layer',
-      copy: 'The public promise: what Apex does, who it partners with, what it costs and where the risks sit — before anyone downloads.',
+      copy: 'The public promise: what Thrift Savings does, who it partners with, what it costs and where the risks sit — before anyone downloads.',
       tags: ['Marketing', 'Disclosures', 'PWA install'],
       link: links.website,
       action: 'Open website',
@@ -903,7 +903,7 @@ function Surfaces() {
               playsInline
               preload="metadata"
               poster="./assets/demo-poster.jpg"
-              aria-label="Recorded walkthrough of the Apex Finance desktop app"
+              aria-label="Recorded walkthrough of the Thrift Savings desktop app"
             >
               <source src="./assets/demo.mp4" type="video/mp4" />
               Your browser does not support embedded video.
@@ -1019,7 +1019,7 @@ function Trust() {
               Compliance is a <em>design</em> material.
             </>
           }
-          lede="The PRD is explicit that Apex is not a bank, broker or investment adviser unless authorised. That constraint shapes the UI: claims are conditional, partners are named, and risk is visible."
+          lede="The PRD is explicit that Thrift Savings is not a bank, broker or investment adviser unless authorised. That constraint shapes the UI: claims are conditional, partners are named, and risk is visible."
         />
         <div className="cs-trust">
           <article className="cs-trust-card reveal">
@@ -1260,7 +1260,7 @@ function Cta() {
               loop
               playsInline
               preload="metadata"
-              aria-label="Recorded tour of the Apex mobile app, desktop app and website"
+              aria-label="Recorded tour of the Thrift Savings mobile app, desktop app and website"
             />
             <figcaption>Mobile · Desktop · Website — recorded from the live builds</figcaption>
           </figure>
@@ -1279,7 +1279,7 @@ function Footer() {
             <Logo size={34} />
             <p>
               A product design case study and working build for a Nigeria-first savings, payments
-              and share-investing product. Built from the Apex Finance PRD and Figma design file.
+              and share-investing product. Built from the Thrift Savings PRD and Figma design file.
             </p>
           </div>
           <div>
@@ -1314,11 +1314,11 @@ function Footer() {
           </div>
         </div>
         <div className="cs-footer-bottom">
-          <span>© 2026 Apex Finance — product case study.</span>
+          <span>© 2026 Thrift Savings — product case study.</span>
           <span>Lagos · Nigeria</span>
         </div>
         <p className="cs-disclaimer">
-          Apex Finance is a design and engineering concept, not a licensed financial institution.
+          Thrift Savings is a design and engineering concept, not a licensed financial institution.
           Nothing here is an offer to accept deposits, provide payment services, deal in securities
           or give investment advice. All balances, prices, plans and transactions shown in the apps
           are illustrative demo data. Real products, rates, fees, limits and protections must be
@@ -1370,41 +1370,41 @@ const pages = [
 
 const meta: Record<string, { title: string; description: string }> = {
   '/': {
-    title: 'Apex Finance — Product Case Study',
+    title: 'Thrift Savings — Product Case Study',
     description:
-      'A product design case study for Apex Finance — a Nigeria-first savings, payments and share-investing product for everyday earners and roadside shops.',
+      'A product design case study for Thrift Savings — a Nigeria-first savings, payments and share-investing product for everyday earners and roadside shops.',
   },
   '/brief': {
-    title: 'Brief — Apex Finance Case Study',
+    title: 'Brief — Thrift Savings Case Study',
     description:
-      'The brief behind Apex Finance: the problem, the people it serves, four product principles and the four-tab information architecture.',
+      'The brief behind Thrift Savings: the problem, the people it serves, four product principles and the four-tab information architecture.',
   },
   '/system': {
-    title: 'System — Apex Finance Case Study',
+    title: 'System — Thrift Savings Case Study',
     description:
-      'The Apex design system: semantic colour, Sora and Manrope type, shared components and the rules that keep three surfaces consistent.',
+      'The Thrift Savings design system: semantic colour, Sora and Manrope type, shared components and the rules that keep three surfaces consistent.',
   },
   '/surfaces': {
-    title: 'Surfaces — Apex Finance Case Study',
+    title: 'Surfaces — Thrift Savings Case Study',
     description:
-      "Apex Finance's three live surfaces: an installable mobile PWA, a desktop workspace and the marketing website.",
+      "Thrift Savings' three live surfaces: an installable mobile PWA, a desktop workspace and the marketing website.",
   },
   '/deep-dive': {
-    title: 'Deep dive — Apex Finance Case Study',
+    title: 'Deep dive — Thrift Savings Case Study',
     description:
-      "Deep dive into Apex's highest-risk flows — onboarding, home, savings and investing — plus identity, receipt and investment-risk design.",
+      "Deep dive into Thrift Savings' highest-risk flows — onboarding, home, savings and investing — plus identity, receipt and investment-risk design.",
   },
   '/measures': {
-    title: 'Measures — Apex Finance Case Study',
+    title: 'Measures — Thrift Savings Case Study',
     description:
-      'The KPIs and guardrails Apex Finance should be judged on, and the validation work still to do.',
+      'The KPIs and guardrails Thrift Savings should be judged on, and the validation work still to do.',
   },
 };
 
 function usePageMeta(path: string) {
   useEffect(() => {
     const entry = meta[path];
-    document.title = entry ? entry.title : 'Not found — Apex Finance Case Study';
+    document.title = entry ? entry.title : 'Not found — Thrift Savings Case Study';
     const tag = document.querySelector('meta[name="description"]');
     if (tag && entry) tag.setAttribute('content', entry.description);
     window.scrollTo({ top: 0, behavior: 'auto' });

@@ -1,4 +1,4 @@
-# Apex Finance
+# Thrift Savings
 
 A four-surface product suite for a fictional Nigerian savings-and-investing app: a design case study, a marketing site, a desktop web app, and a mobile PWA. All four are live, built from this npm-workspaces monorepo, and share one design-token layer.
 
@@ -121,7 +121,7 @@ An SMS failure rolls the challenge back and answers `502 sms_failed`, so the att
 Card funding is wired end to end against Paystack test mode and stays off until a test secret key is set. Without one, `POST /api/payments/checkout` answers `503 payments_not_configured` and the demo deposit path is unaffected.
 
 1. `POST /api/payments/checkout` with `Authorization: Bearer <token>` and `{ amountMinor }` → `{ authorizationUrl, reference }`. Amounts are kobo, minimum ₦100, maximum ₦10,000,000.
-2. The app opens `authorizationUrl`; the payer types the card on Paystack's hosted page, so Apex never sees card data.
+2. The app opens `authorizationUrl`; the payer types the card on Paystack's hosted page, so Thrift Savings never sees card data.
 3. Paystack calls `POST /api/payments/webhook` with an `x-paystack-signature` header (HMAC-SHA512 of the raw body). The API verifies it, accepts only `charge.success` in NGN, and credits the owner carried in `metadata.owner` with reference `PSK-<paystack reference>`. Replays are no-ops.
 
 | Variable | Where it comes from |

@@ -34,7 +34,7 @@ const steps = [
     id: 'move',
     icon: <Send size={18} />,
     title: 'Spend, withdraw or invest',
-    copy: 'Send from the wallet by Apex tag, phone number or account number, withdraw to your verified bank, or preview a share order. Money movement asks for your PIN or device confirmation first.',
+    copy: 'Send from the wallet by Thrift tag, phone number or account number, withdraw to your verified bank, or preview a share order. Money movement asks for your PIN or device confirmation first.',
     points: ['Fee preview before confirming', 'Delayed share prices labelled', 'Receipt on every movement'],
   },
   {
@@ -101,7 +101,7 @@ export default function HowPage() {
                 The screen you <em>never skip.</em>
               </>
             }
-            copy="Apex treats confirmation as the product, not a formality. Every money movement repeats the facts that matter on the final screen:"
+            copy="Thrift Savings treats confirmation as the product, not a formality. Every money movement repeats the facts that matter on the final screen:"
           />
           <div className="page-grid three">
             {[

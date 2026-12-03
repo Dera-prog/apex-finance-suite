@@ -274,7 +274,7 @@ async function provisionOwner(query: Query, owner: string, phone: string, input:
     );
   }
 
-  const name = (typeof input?.name === 'string' ? input.name : '').trim().slice(0, 80) || 'Apex user';
+  const name = (typeof input?.name === 'string' ? input.name : '').trim().slice(0, 80) || 'Thrift user';
   const email = (typeof input?.email === 'string' ? input.email : '').trim().slice(0, 120);
   const parts = name.split(/\s+/).filter(Boolean);
   const firstName = parts[0] ?? 'Friend';

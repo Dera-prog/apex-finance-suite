@@ -51,8 +51,8 @@ const groups: Group[] = [
         a: 'A bank transfer into your wallet through licensed payment rails. The ledger records the deposit when the payment settles; until then it is shown as pending, not as spendable balance.',
       },
       {
-        q: 'How fast are Apex-to-Apex transfers?',
-        a: 'Instant, and free. You can send by Apex tag, phone number or account number, and the balance updates for both sides as one ledger posting.',
+        q: 'How fast are Thrift-to-Thrift transfers?',
+        a: 'Instant, and free. You can send by Thrift tag, phone number or account number, and the balance updates for both sides as one ledger posting.',
       },
       {
         q: 'What happens if a transfer fails?',
@@ -60,7 +60,7 @@ const groups: Group[] = [
       },
       {
         q: 'Why is my deposit still pending?',
-        a: 'Because it has not settled yet. The app separates “arrived at the bank” from “spendable in Apex” so you cannot spend money that has not cleared.',
+        a: 'Because it has not settled yet. The app separates “arrived at the bank” from “spendable in Thrift Savings” so you cannot spend money that has not cleared.',
       },
       {
         q: 'Are there transfer limits?',
@@ -100,7 +100,7 @@ const groups: Group[] = [
     id: 'investing',
     eyebrow: 'Investing',
     title: 'Shares, quotes and risk.',
-    copy: 'Apex routes orders to a broker and shows the delayed price, the estimated units and the fees first.',
+    copy: 'Thrift Savings routes orders to a broker and shows the delayed price, the estimated units and the fees first.',
     items: [
       {
         q: 'Which markets can I invest in?',
@@ -112,7 +112,7 @@ const groups: Group[] = [
       },
       {
         q: 'What fees apply to a trade?',
-        a: 'The broker’s brokerage fee plus statutory levies, itemised separately and quoted in naira before the order is sent. Apex does not set a retail tariff in this concept.',
+        a: 'The broker’s brokerage fee plus statutory levies, itemised separately and quoted in naira before the order is sent. Thrift Savings does not set a retail tariff in this concept.',
       },
       {
         q: 'Can I buy fractional shares?',
@@ -131,7 +131,7 @@ const groups: Group[] = [
     copy: 'The controls are real for the demo database. They are not protecting real deposits, because there are none.',
     items: [
       {
-        q: 'Is my money safe with Apex?',
+        q: 'Is my money safe with Thrift Savings?',
         a: 'In this concept, deposits are described as held with licensed partner banks and payments run on licensed rails. Deposit insurance only applies where a partner bank’s cover applies, and it does not protect share prices. A live product would publish the exact partner, custody and coverage terms first.',
       },
       {

@@ -47,7 +47,7 @@ export function Logo({
               color: tone === 'light' ? '#fff' : 'var(--ink-900)',
             }}
           >
-            Apex
+            Thrift
           </span>
           <span
             style={{
@@ -59,7 +59,7 @@ export function Logo({
               marginTop: 3,
             }}
           >
-            Finance
+            Savings
           </span>
         </span>
       )}

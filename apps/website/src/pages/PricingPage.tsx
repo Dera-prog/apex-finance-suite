@@ -2,8 +2,8 @@ import { BadgeCheck, Check, CircleAlert, Landmark, LineChart, RefreshCw, Wallet 
 import { PageCta, PageHero, SectionHead, CheckList, Note } from './common';
 
 const fees = [
-  { what: 'Account opening', how: 'No Apex fee', launch: 'Free' },
-  { what: 'Apex-to-Apex transfer', how: 'Instant, by Apex tag or phone number', launch: 'Free' },
+  { what: 'Account opening', how: 'No Thrift Savings fee', launch: 'Free' },
+  { what: 'Thrift-to-Thrift transfer', how: 'Instant, by Thrift tag or phone number', launch: 'Free' },
   { what: 'Bank withdrawal', how: 'Network fee passed through, shown before confirmation', launch: 'Pass-through' },
   { what: 'Savings plans', how: 'No maintenance fee; early-access rules on each plan', launch: 'Free' },
   { what: 'Share orders', how: 'Brokerage fee + statutory levies, quoted up front', launch: 'Quoted' },
@@ -20,10 +20,10 @@ export default function PricingPage() {
             Know the cost <em>before</em> you commit.
           </>
         }
-        lede="Apex is designed around one rule: the amount that leaves your balance is the amount you agreed to. Nothing is deducted after the fact, and no return is ever promised to make a fee look smaller."
+        lede="Thrift Savings is designed around one rule: the amount that leaves your balance is the amount you agreed to. Nothing is deducted after the fact, and no return is ever promised to make a fee look smaller."
         chips={[
           { value: '₦0', label: 'account opening' },
-          { value: 'Free', label: 'Apex-to-Apex transfers' },
+          { value: 'Free', label: 'Thrift-to-Thrift transfers' },
           { value: 'Quoted', label: 'share fees and FX' },
         ]}
         nav={[
@@ -173,7 +173,7 @@ export default function PricingPage() {
                     A trade is a <em>quote,</em> not a guess.
                   </>
                 }
-                copy="Apex does not set a retail brokerage tariff in this concept. The broker’s fee and the statutory levies are added to the order value and shown in naira before you send it, so the total debit is known in advance."
+                copy="Thrift Savings does not set a retail brokerage tariff in this concept. The broker’s fee and the statutory levies are added to the order value and shown in naira before you send it, so the total debit is known in advance."
               />
               <CheckList
                 items={[
@@ -181,7 +181,7 @@ export default function PricingPage() {
                   'Statutory levies itemised separately',
                   'Order value, fees and total debit on one screen',
                   'Prices delayed at least 15 minutes, and labelled',
-                  'No Apex execution fee for routing the order',
+                  'No Thrift Savings execution fee for routing the order',
                 ]}
               />
               <p className="page-body">

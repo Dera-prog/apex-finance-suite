@@ -12,7 +12,7 @@ Most fintech case studies end with a polished hero shot and a KPI nobody measure
 
 This one ends with four working URLs.
 
-Apex Finance is a savings, payments and share-investing product for Nigeria. I worked from a 10-page PRD, designed the two core flows in Figma, and built the front end: mobile app, desktop workspace, marketing site, and the case study itself.
+Thrift Savings is a savings, payments and share-investing product for Nigeria. I worked from a 10-page PRD, designed the two core flows in Figma, and built the front end: mobile app, desktop workspace, marketing site, and the case study itself.
 
 Six weeks. One design system.
 
@@ -48,7 +48,7 @@ Marketing site → https://apex-finance-website.vercel.app/
 
 ## Alt text (per page, for the document upload)
 
-1. Cover: "Banking that grows with you." Four live surfaces listed beside the Apex mobile home screen.
+1. Cover: "Banking that grows with you." Four live surfaces listed beside the Thrift Savings mobile home screen.
 2. The brief: a PRD quote about fragmented financial services, with Save, Move, Invest and Recover rows.
 3. One money spine: mobile home showing one total split into wallet, savings and invest, with three notes on the right.
 4. Savings: two phone screens — the plan list and a fixed plan showing 16% p.a., opened 20 October, matures 18 January, locked until maturity.

@@ -117,7 +117,7 @@ export default function SecurityPage() {
                 Limits that <em>explain themselves.</em>
               </>
             }
-            copy="Each level states what it unlocks before you start it. Apex does not ask for a BVN on the first screen and it does not hide a limit behind a support ticket."
+            copy="Each level states what it unlocks before you start it. Thrift Savings does not ask for a BVN on the first screen and it does not hide a limit behind a support ticket."
           />
           <div className="kyc-levels">
             {levels.map((k) => (
@@ -151,10 +151,10 @@ export default function SecurityPage() {
             eyebrow="Custody"
             title={
               <>
-                Apex is the interface, <em>not the custodian.</em>
+                Thrift Savings is the interface, <em>not the custodian.</em>
               </>
             }
-            copy="The design routes each job to an institution licensed to hold the risk. Apex would own the experience, the ledger records and the explanations — not the deposits, the payment licence or the brokerage."
+            copy="The design routes each job to an institution licensed to hold the risk. Thrift Savings would own the experience, the ledger records and the explanations — not the deposits, the payment licence or the brokerage."
           />
           <div className="page-grid four">
             <div className="mini-panel">
@@ -165,12 +165,12 @@ export default function SecurityPage() {
             <div className="mini-panel">
               <ShieldCheck size={18} />
               <h3>Payments</h3>
-              <p>Deposits and withdrawals run on CBN-licensed payment rails, not an Apex-owned licence.</p>
+              <p>Deposits and withdrawals run on CBN-licensed payment rails, not a Thrift Savings-owned licence.</p>
             </div>
             <div className="mini-panel">
               <LineChart size={18} />
               <h3>Shares</h3>
-              <p>Orders are routed to an SEC-registered broker. Apex does not execute trades itself.</p>
+              <p>Orders are routed to an SEC-registered broker. Thrift Savings does not execute trades itself.</p>
             </div>
             <div className="mini-panel">
               <Fingerprint size={18} />

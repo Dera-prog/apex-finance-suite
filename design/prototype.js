@@ -1,4 +1,4 @@
-/* Apex Finance — interactive prototype engine */
+/* Thrift Savings — interactive prototype engine */
 (function () {
   'use strict';
 
@@ -44,7 +44,7 @@
       ],
       txs: [
         { id: 1, title: 'Wallet funding', sub: 'Today · 09:14', amount: 5000000, dir: 'in', ref: 'APX-DEP-560563', when: '23 Nov 2026, 09:14', detail: 'GTBank · 6789' },
-        { id: 2, title: 'Transfer to Ada Obi', sub: 'Mon · 12:40', amount: -500000, dir: 'out', ref: 'APX-TRF-764907', when: '22 Nov 2026, 12:40', detail: 'Apex · +234 803 555 0147' },
+        { id: 2, title: 'Transfer to Ada Obi', sub: 'Mon · 12:40', amount: -500000, dir: 'out', ref: 'APX-TRF-764907', when: '22 Nov 2026, 12:40', detail: 'Thrift Savings · +234 803 555 0147' },
         { id: 3, title: 'Withdrawal to GTBank', sub: 'Sun · 16:22', amount: -2000000, dir: 'out', ref: 'APX-WDR-190016', when: '21 Nov 2026, 16:22', detail: 'GTBank · 0123456789' },
         { id: 4, title: 'Rent plan', sub: 'Sun · 15:58', amount: -1000000, dir: 'out', ref: 'APX-SAV-936439', when: '21 Nov 2026, 15:58', detail: 'Locked until 31 Dec 2026' },
         { id: 5, title: 'Rent plan withdrawal', sub: 'Sun · 15:47', amount: 400000, dir: 'in', ref: 'APX-SAV-846976', when: '21 Nov 2026, 15:47', detail: 'Returned to wallet' },
@@ -656,8 +656,8 @@
     }
     S.errors = {};
     if (S.offline) {
-      S.errors.phone = 'Could not reach the Apex server. Check your connection and try again.';
-      setToast('Could not reach the Apex server.', 'error');
+      S.errors.phone = 'Could not reach the Thrift Savings server. Check your connection and try again.';
+      setToast('Could not reach the Thrift Savings server.', 'error');
       return;
     }
     S.busy = true;
@@ -678,8 +678,8 @@
     const code = input ? input.value.trim() : S.auth.code;
     S.auth.code = code;
     if (S.offline) {
-      S.errors.code = 'Could not reach the Apex server. Check your connection and try again.';
-      setToast('Could not reach the Apex server.', 'error');
+      S.errors.code = 'Could not reach the Thrift Savings server. Check your connection and try again.';
+      setToast('Could not reach the Thrift Savings server.', 'error');
       render();
       return;
     }
@@ -821,9 +821,9 @@
       clearTimeout(hintTimer);
       if (S.offline) {
         S.busy = false; S.busyHint = false;
-        S.sheet.error = 'Could not reach the Apex server. Check your connection and try again.';
+        S.sheet.error = 'Could not reach the Thrift Savings server. Check your connection and try again.';
         S.banner = 'You are offline. Nothing was deducted.';
-        setToast('Could not reach the Apex server.', 'error');
+        setToast('Could not reach the Thrift Savings server.', 'error');
         log('Write refused: offline');
         render();
         return;
@@ -882,7 +882,7 @@
     } else if (kind === 'send') {
       S.wallet -= p.amount;
       const reference = ref('TRF');
-      addTx('Transfer to ' + p.phone, -p.amount, 'out', reference, p.note || 'Apex transfer');
+      addTx('Transfer to ' + p.phone, -p.amount, 'out', reference, p.note || 'Thrift transfer');
       S.receipt = { kind: 'send', title: 'Money sent', sub: 'Your wallet is updated.', amount: -p.amount, balanceAfter: S.wallet, ref: reference, when: 'Today, ' + nowStamp(), rows: [{ k: 'To', v: p.phone }, { k: 'Note', v: p.note || '—' }, { k: 'Fee', v: '₦0.00' }] };
       log('Transfer posted ' + reference);
     } else if (kind === 'planNew') {
@@ -944,7 +944,7 @@
       S.busy = false;
       S.busyHint = false;
       if (S.offline) {
-        S.sheet.error = 'Could not reach the Apex server. Check your connection and try again.';
+        S.sheet.error = 'Could not reach the Thrift Savings server. Check your connection and try again.';
         S.banner = 'You are offline. Nothing was deducted.';
         log('Plan move refused: offline');
         render();
@@ -1096,7 +1096,7 @@
     if (action === 'signin') { signin(); return; }
     if (action === 'verify') { verify(); return; }
     if (action === 'resend') {
-      if (S.offline) { setToast('Could not reach the Apex server.', 'error'); return; }
+      if (S.offline) { setToast('Could not reach the Thrift Savings server.', 'error'); return; }
       setToast('A new code is on its way. Demo code: 123456');
       log('Resent code');
       return;

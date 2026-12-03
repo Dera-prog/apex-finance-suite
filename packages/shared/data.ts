@@ -483,7 +483,7 @@ export const transactions: Txn[] = [
   {
     id: 'tx-34',
     title: 'Transfer to Ifeanyi Nwosu',
-    meta: 'Apex wallet · @ifeanyi · stock payment',
+    meta: 'Thrift wallet · @ifeanyi · stock payment',
     amount: -25000,
     date: '2026-10-27T09:41:00+01:00',
     status: 'Completed',
@@ -723,7 +723,7 @@ export const transactions: Txn[] = [
   {
     id: 'tx-10',
     title: 'Transfer to Ifeanyi Nwosu',
-    meta: 'Apex wallet · @ifeanyi · stock payment',
+    meta: 'Thrift wallet · @ifeanyi · stock payment',
     amount: -10000,
     date: '2026-04-27T10:00:00+01:00',
     status: 'Completed',

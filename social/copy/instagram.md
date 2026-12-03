@@ -10,7 +10,7 @@
 
 Eight screens. One product. Six weeks.
 
-Apex Finance: savings, transfers and first-time shares for Nigeria — designed and built into four live surfaces.
+Thrift Savings: savings, transfers and first-time shares for Nigeria — designed and built into four live surfaces.
 
 A few things I refused to hide:
 → the rate, the maturity date and the lock, on every fixed plan
@@ -41,7 +41,7 @@ New case study: four live surfaces, six weeks, one design system.
 
 ## Alt text
 
-1. "Banking that grows with you" cover with the Apex mobile home screen and four live surfaces listed.
+1. "Banking that grows with you" cover with the Thrift Savings mobile home screen and four live surfaces listed.
 2. The brief: PRD quote about fragmented financial services, plus Save, Move, Invest and Recover.
 3. One money spine: mobile home with one total split into wallet, savings and invest.
 4. Savings: plan list and a fixed plan showing 16% p.a., opened 20 October, matures 18 January, locked until maturity.

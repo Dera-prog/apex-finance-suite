@@ -1,7 +1,7 @@
 /**
  * Paystack checkout for wallet funding. Nothing here runs until a test secret key
  * is configured, so the demo deposit path keeps working with no keys at all.
- * Cards are entered on Paystack's hosted page; Apex never sees them.
+ * Cards are entered on Paystack's hosted page; Thrift Savings never sees them.
  */
 
 import { createHmac, timingSafeEqual } from 'node:crypto';

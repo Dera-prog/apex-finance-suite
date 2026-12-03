@@ -24,7 +24,7 @@ export class SmsError extends Error {
 const TIMEOUT_MS = 10_000;
 
 const messageFor = (code: string) =>
-  `Apex Finance: your sign-in code is ${code}. It expires in 10 minutes. Do not share it.`;
+  `Thrift Savings: your sign-in code is ${code}. It expires in 10 minutes. Do not share it.`;
 
 const requireEnv = (name: string) => {
   const value = (process.env[name] ?? '').trim();

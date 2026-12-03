@@ -151,7 +151,7 @@ const freshAccount = (input: { name: string; email: string; phone: string }): De
     notifications: [
       {
         id: 'nt-welcome',
-        title: 'Welcome to Apex',
+        title: 'Welcome to Thrift Savings',
         body: 'Add money to activate your wallet and start saving or investing.',
         time: new Date().toISOString(),
         kind: 'kyc',
@@ -254,7 +254,7 @@ const planLook = (kind: PlanKind) =>
       : { color: '#1D52CE', pastel: '#A9CBFF', icon: 'bolt', rate: 12 };
 
 /** A signed-in write that never reached the server must fail, not quietly change a local copy. */
-const OFFLINE_WRITE = 'Could not reach the Apex server. Check your connection and try again.';
+const OFFLINE_WRITE = 'Could not reach the Thrift Savings server. Check your connection and try again.';
 const SIGN_IN_FIRST = 'Sign in to move money in this account.';
 /** A 401 means the write was refused before touching the ledger, so the draft can be retried in place. */
 const SESSION_ENDED = 'Your session ended. Verify your phone to finish this action.';
@@ -455,7 +455,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const transfer = useCallback<Store['transfer']>(async (amount, name) => {
     if (!Number.isInteger(amount) || amount < MIN_TRANSFER) return { ok: false, error: 'Enter at least ₦50.' };
-    if (!name.trim()) return { ok: false, error: 'Add a recipient name or Apex tag.' };
+    if (!name.trim()) return { ok: false, error: 'Add a recipient name or Thrift tag.' };
     const ref = makeRef('TRF');
     const token = sessionRef.current?.token;
     const recipient = name.trim();
@@ -478,7 +478,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     const txn: TxnDto = {
       id: `tx-${Date.now()}`,
       title: `Transfer to ${recipient}`,
-      meta: 'Apex wallet · demo rails',
+      meta: 'Thrift wallet · demo rails',
       amountKobo: neg(amount),
       currency: 'NGN',
       date: new Date().toISOString(),
@@ -859,7 +859,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
             persona
               ? persona.greeting
               : input.mode === 'signup'
-                ? `Welcome to Apex${input.name ? `, ${input.name.trim().split(/\s+/)[0]}` : ''}`
+                ? `Welcome to Thrift Savings${input.name ? `, ${input.name.trim().split(/\s+/)[0]}` : ''}`
                 : 'Welcome back',
           );
           return { ok: true };

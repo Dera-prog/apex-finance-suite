@@ -223,7 +223,7 @@ export async function withdraw(input: WithdrawRequest, owner = LEDGER_OWNER, cli
 export async function transfer(input: TransferRequest, owner = LEDGER_OWNER, client?: Query) {
   const amount = checkedAmount(input.amountMinor, MAX_DEPOSIT, MIN_TRANSFER);
   const tag = typeof input.tag === 'string' ? input.tag.replace(/\s+/g, '').trim().slice(0, 30) : '';
-  const recipient = cleanText(input.recipient, 'Apex user', 80);
+  const recipient = cleanText(input.recipient, 'Thrift user', 80);
   const to = tag ? `${recipient} (${tag})` : recipient;
 
   return withLedger(client, async (query) => {
@@ -236,7 +236,7 @@ export async function transfer(input: TransferRequest, owner = LEDGER_OWNER, cli
       owner,
       reference,
       title: `Transfer to ${to}`,
-      meta: 'Apex wallet · demo rails',
+      meta: 'Thrift wallet · demo rails',
       kind: 'transfer',
       primary: 'wallet:NGN',
       postings: [

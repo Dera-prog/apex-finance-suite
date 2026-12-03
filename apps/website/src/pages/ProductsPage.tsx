@@ -47,7 +47,7 @@ export default function ProductsPage() {
             Three products. <em>One ledger.</em>
           </>
         }
-        lede="Apex is built around the jobs people actually use money apps for: keeping cash reachable, locking some away at a better rate, and buying shares without pretending the risk is not there. Each product shows its rules before you commit."
+        lede="Thrift Savings is built around the jobs people actually use money apps for: keeping cash reachable, locking some away at a better rate, and buying shares without pretending the risk is not there. Each product shows its rules before you commit."
         chips={[
           { value: '3', label: 'savings products' },
           { value: 'NGX + US', label: 'share markets' },
@@ -144,12 +144,12 @@ export default function ProductsPage() {
                     A wallet that <em>moves.</em>
                   </>
                 }
-                copy="Fund from any Nigerian bank, send to an Apex tag, a phone number or an account number, and keep a receipt for every naira that leaves. Failed transfers return to the wallet with the reason attached."
+                copy="Fund from any Nigerian bank, send to a Thrift tag, a phone number or an account number, and keep a receipt for every naira that leaves. Failed transfers return to the wallet with the reason attached."
               />
               <CheckList
                 items={[
                   'Bank funding through licensed payment rails',
-                  'Instant Apex-to-Apex transfers, no Apex fee',
+                  'Instant Thrift-to-Thrift transfers, no Thrift Savings fee',
                   'Account-number transfers with a fee preview',
                   'Pending, processing, failed and settled states',
                   'Reference and receipt on every movement',
@@ -169,13 +169,13 @@ export default function ProductsPage() {
               <div className="mock-amount">
                 <span>Amount</span>
                 <strong>₦25,000.00</strong>
-                <em>No Apex fee · instant</em>
+                <em>No Thrift Savings fee · instant</em>
               </div>
               <div className="mock-recipient">
                 <i>CO</i>
                 <div>
                   Chinedu Okafor
-                  <small>@chinedu · Apex wallet</small>
+                  <small>@chinedu · Thrift wallet</small>
                 </div>
                 <BadgeCheck size={15} color="#1D52CE" />
               </div>
@@ -235,7 +235,7 @@ export default function ProductsPage() {
                 ]}
               />
               <p className="page-body">
-                Orders are routed to an SEC-registered broker. Apex itself does not execute trades, and
+                Orders are routed to an SEC-registered broker. Thrift Savings itself does not execute trades, and
                 US share purchases involve an FX conversion whose rate and fee are quoted before the
                 order.
               </p>

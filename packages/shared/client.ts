@@ -51,7 +51,7 @@ const rejection = (payload: unknown): { code: string; error: string } => {
 const authHeaders = (token?: string | null): Record<string, string> =>
   token ? { authorization: `Bearer ${token}` } : {};
 
-/** A gateway 5xx or an HTML error page means no Apex handler answered the call. */
+/** A gateway 5xx or an HTML error page means no Thrift Savings handler answered the call. */
 const unreachable = (res: Response, payload: unknown) =>
   res.status === 502 || res.status === 503 || res.status === 504 || payload === null;
 

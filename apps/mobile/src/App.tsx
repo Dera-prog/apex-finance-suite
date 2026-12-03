@@ -294,7 +294,7 @@ function Splash({ done }: { done: () => void }) {
       <img className="splash-img" src="./assets/hero-spheres.webp" alt="" />
       <div className="splash-brand">
         <ApexMark size={54} />
-        <b>Apex Finance</b>
+        <b>Thrift Savings</b>
         <span>Save. Access. Invest. Grow.</span>
       </div>
     </div>
@@ -561,7 +561,7 @@ function HomeScreen({
             <Smartphone size={20} />
           </span>
           <div>
-            <b>Keep Apex on your home screen</b>
+            <b>Keep Thrift Savings on your home screen</b>
             <p>Open it like any app, even when the signal drops.</p>
           </div>
           <button className="banner-cta" onClick={() => open({ type: 'install' })}>
@@ -690,7 +690,7 @@ function HomeScreen({
       <button className="install-strip" onClick={() => open({ type: 'install' })}>
         <Download size={18} />
         <span>
-          <b>{install.installed ? 'Apex is installed' : 'Install the Apex app'}</b>
+          <b>{install.installed ? 'Thrift is installed' : 'Install the Thrift app'}</b>
           <em>{install.installed ? 'You are running the installed experience' : 'Add to your home screen in two taps'}</em>
         </span>
         <ChevronRight size={17} />
@@ -823,7 +823,7 @@ function NewHome({
             <Sparkles size={18} />
           </span>
           <div>
-            <b>Welcome to Apex</b>
+            <b>Welcome to Thrift Savings</b>
             <span>
               {s.paymentsEnabled === false
                 ? 'Save your first ₦500 whenever you are ready.'
@@ -920,7 +920,7 @@ function NewHome({
       <button className="install-strip" onClick={() => open({ type: 'install' })}>
         <Download size={18} />
         <span>
-          <b>{install.installed ? 'Apex is installed' : 'Install the Apex app'}</b>
+          <b>{install.installed ? 'Thrift is installed' : 'Install the Thrift app'}</b>
           <em>{install.installed ? 'You are running the installed experience' : 'Add to your home screen in two taps'}</em>
         </span>
         <ChevronRight size={17} />
@@ -996,7 +996,7 @@ function SaveScreen({ open }: { open: (o: Overlay) => void }) {
         <Info size={17} />
         <p>
           Rates are illustrative for this demo and can change. Fixed plans are locked for their tenure; target plans stay
-          accessible. Apex holds customer funds with licensed partner institutions.
+          accessible. Thrift Savings holds customer funds with licensed partner institutions.
         </p>
       </div>
     </div>
@@ -1441,7 +1441,7 @@ function ProfileScreen({
             onClick={() =>
               note(
                 'Terms & Conditions',
-                'Apex Finance is a portfolio concept, not a licensed financial institution. No real money moves in this demo.',
+                'Thrift Savings is a portfolio concept, not a licensed financial institution. No real money moves in this demo.',
               )
             }
           >
@@ -1487,7 +1487,7 @@ function ProfileScreen({
           <ApexMark size={44} />
         </span>
         <span className="install-copy">
-          <b>{install.installed ? 'Apex is installed' : 'Install Apex on your phone'}</b>
+          <b>{install.installed ? 'Thrift is installed' : 'Install Thrift on your phone'}</b>
           <em>
             {install.installed
               ? 'You are using the standalone app experience'
@@ -1523,7 +1523,7 @@ function ProfileScreen({
         Log Out
       </button>
 
-      <p className="version">Apex Finance · Mobile demo · v1.0</p>
+      <p className="version">Thrift Savings · Mobile demo · v1.0</p>
     </div>
   );
 }
@@ -1675,7 +1675,7 @@ function AuthFlow({
     setPasskeyBusy(true);
     setPasskeyNote('');
     try {
-      const stored = await createPasskey(name.trim() || 'Apex demo account');
+      const stored = await createPasskey(name.trim() || 'Thrift demo account');
       setPasskey(stored);
       setAskForPasskey(false);
       enterWithPasskey();
@@ -1703,7 +1703,7 @@ function AuthFlow({
         <div className="welcome-content">
           <div className="welcome-brand">
             <ApexMark size={30} />
-            <b>Apex Finance</b>
+            <b>Thrift Savings</b>
           </div>
           <h1>
             Your money,
@@ -1761,11 +1761,11 @@ function AuthFlow({
         <div className="auth-mark">
           <ApexMark size={46} />
         </div>
-        <h1>{signup ? 'Create your Apex account' : (persona?.greeting ?? 'Welcome back, Amanda')}</h1>
+        <h1>{signup ? 'Create your Thrift Savings account' : (persona?.greeting ?? 'Welcome back, Amanda')}</h1>
         <p className="auth-sub">
           {signup
             ? 'Use a Nigerian number. We will send a six-digit code to confirm it.'
-            : 'Sign in with the phone number registered on your Apex account. Demo numbers: 803 555 0147 Amanda · 0148 Debo · 0149 Praise · 0150 Muhammad.'}
+            : 'Sign in with the phone number registered on your Thrift Savings account. Demo numbers: 803 555 0147 Amanda · 0148 Debo · 0149 Praise · 0150 Muhammad.'}
         </p>
         {!signup && (
           <div className="persona-picker" role="group" aria-label="Demo accounts">
@@ -1886,7 +1886,7 @@ function AuthFlow({
           </div>
         )}
         <p className="legal">
-          By continuing you agree to the demo terms. Apex Finance is a portfolio concept, not a licensed financial
+          By continuing you agree to the demo terms. Thrift Savings is a portfolio concept, not a licensed financial
           institution.
         </p>
       </div>
@@ -2665,7 +2665,7 @@ function MoneySheet({
   const config: Record<MoneyMode, { title: string; subtitle: string; cta: string; available: Minor; prefix: string }> = {
     add: { title: 'Add money', subtitle: 'Fund your naira wallet from a linked bank', cta: 'Add money', available: toMinor(10_000_000), prefix: '₦' },
     withdraw: { title: 'Withdraw', subtitle: 'Send from your wallet to a linked bank', cta: 'Withdraw', available: s.walletNgnKobo, prefix: '₦' },
-    transfer: { title: 'Send money', subtitle: 'Instant transfer to an Apex tag or bank', cta: 'Send money', available: s.walletNgnKobo, prefix: '₦' },
+    transfer: { title: 'Send money', subtitle: 'Instant transfer to a Thrift tag or bank', cta: 'Send money', available: s.walletNgnKobo, prefix: '₦' },
     'plan-add': {
       title: plan ? `Add to ${plan.name}` : 'Add to plan',
       subtitle: 'Move money from your wallet into this plan',
@@ -3257,16 +3257,16 @@ function InstallSheet({ close, install }: { close: () => void; install: InstallC
   const [note, setNote] = useState('');
   const tryInstall = async () => {
     const installed = await install.prompt();
-    setNote(installed ? 'Apex is installing. Check your home screen.' : 'Install was dismissed. You can try again from the browser menu.');
+    setNote(installed ? 'Thrift is installing. Check your home screen.' : 'Install was dismissed. You can try again from the browser menu.');
   };
 
   return (
-    <Sheet title="Install Apex" subtitle="A full-screen app with its own icon" close={close} tall>
+    <Sheet title="Install Thrift" subtitle="A full-screen app with its own icon" close={close} tall>
       <div className="install-hero">
         <span className="install-phone">
           <span className="install-notch" />
           <ApexMark size={52} />
-          <b>Apex</b>
+          <b>Thrift</b>
           <em>Save · Invest · Move</em>
         </span>
       </div>
@@ -3276,7 +3276,7 @@ function InstallSheet({ close, install }: { close: () => void; install: InstallC
           <BadgeCheck size={20} />
           <div>
             <b>Already installed</b>
-            <p>You are running Apex in standalone mode. Everything works offline after the first load.</p>
+            <p>You are running Thrift Savings in standalone mode. Everything works offline after the first load.</p>
           </div>
         </div>
       ) : install.isIos ? (
@@ -3293,7 +3293,7 @@ function InstallSheet({ close, install }: { close: () => void; install: InstallC
         </ol>
       ) : install.available ? (
         <button className="btn btn-primary btn-block" onClick={tryInstall}>
-          <Download size={17} /> Install Apex
+          <Download size={17} /> Install Thrift
         </button>
       ) : (
         <ol className="install-steps">
@@ -3304,7 +3304,7 @@ function InstallSheet({ close, install }: { close: () => void; install: InstallC
             <span>2</span> Choose “Install app” or “Add to Home screen”.
           </li>
           <li>
-            <span>3</span> Confirm — Apex opens without browser chrome.
+            <span>3</span> Confirm — Thrift Savings opens without browser chrome.
           </li>
         </ol>
       )}
@@ -3326,7 +3326,7 @@ function InstallSheet({ close, install }: { close: () => void; install: InstallC
         </div>
       </div>
       <p className="foot-note">
-        Installing never grants access to real money. This is a portfolio demo of the Apex concept.
+        Installing never grants access to real money. This is a portfolio demo of the Thrift Savings concept.
       </p>
     </Sheet>
   );

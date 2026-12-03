@@ -293,7 +293,7 @@ function OrderScreen() {
       </div>
       <div className="mp-cta">Review order</div>
       <p className="mp-fine">
-        Share prices can fall as well as rise. Apex is a design demo; orders are
+        Share prices can fall as well as rise. Thrift Savings is a design demo; orders are
         routed through a licensed broker in a live product.
       </p>
     </div>
@@ -403,7 +403,7 @@ function OnboardingScreen() {
       <img src="./assets/editorial-cream.webp" alt="" />
       <div className="mp-onboard-content">
         <div className="brand">
-          <ApexMark size={20} /> Apex Finance
+          <ApexMark size={20} /> Thrift Savings
         </div>
         <h3>
           Your money,
@@ -536,7 +536,7 @@ export function MiniDesktop() {
       <div className="md-app">
         <div className="md-side">
           <div className="brand">
-            <ApexMark size={14} /> Apex
+            <ApexMark size={14} /> Thrift
           </div>
           <div className="nav">
             <div className="on">
@@ -648,7 +648,7 @@ export function MiniBrowser() {
         <div className="mb-hero-content">
           <div className="mb-nav">
             <div className="logo">
-              <ApexMark size={11} /> Apex Finance
+              <ApexMark size={11} /> Thrift Savings
             </div>
             <div className="links">
               <span>Save</span>

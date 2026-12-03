@@ -93,7 +93,7 @@ function Nav({ path }: { path: string }) {
     <>
       <header className={`nav${scrolled ? ' scrolled' : ''}`}>
         <div className="nav-inner">
-          <Link className="nav-brand" to="/" aria-label="Apex Finance home">
+          <Link className="nav-brand" to="/" aria-label="Thrift Savings home">
             <Logo tone={scrolled ? 'dark' : 'light'} size={30} />
           </Link>
           <nav className="nav-links" aria-label="Primary">
@@ -290,7 +290,7 @@ function Hero() {
           </p>
           <div className="hero-actions">
             <a className="btn btn-primary" href={mobileHref} {...(isLive(links.mobile) ? { target: '_blank', rel: 'noreferrer' } : {})}>
-              <Smartphone size={17} /> Get Apex on your phone
+              <Smartphone size={17} /> Get Thrift Savings on your phone
             </a>
             <Link className="btn btn-ghost" to="/products">
               Explore the products <ArrowRight size={16} />
@@ -424,13 +424,13 @@ function TransferVisual() {
       <div className="mini-amount">
         <span>Amount</span>
         <b className="money">₦25,000.00</b>
-        <em>No Apex fee · arrives instantly</em>
+        <em>No Thrift Savings fee · arrives instantly</em>
       </div>
       <div className="mini-contact">
         <i>CO</i>
         <div>
           Chinedu Okafor
-          <small>@chinedu · Apex wallet</small>
+          <small>@chinedu · Thrift wallet</small>
         </div>
         <BadgeCheck size={14} color="#1D52CE" style={{ marginLeft: 'auto' }} />
       </div>
@@ -482,8 +482,8 @@ function Products() {
       tone: 'purple',
       icon: <Send size={22} />,
       title: 'A wallet that moves',
-      copy: 'Fund from any Nigerian bank, send to an Apex tag or account number, and keep a receipt for every naira that leaves.',
-      points: ['Bank funding and withdrawals', 'Instant Apex-to-Apex transfers', 'Pending and failed states, never hidden'],
+      copy: 'Fund from any Nigerian bank, send to a Thrift tag or account number, and keep a receipt for every naira that leaves.',
+      points: ['Bank funding and withdrawals', 'Instant Thrift-to-Thrift transfers', 'Pending and failed states, never hidden'],
       visual: <TransferVisual />,
     },
     {
@@ -507,7 +507,7 @@ function Products() {
                 Three money habits. <em>One balance.</em>
               </>
             }
-            copy="Most people juggle a savings app, a bank app, a broker and a notes file. Apex puts the four jobs in one place — without pretending they carry the same risk."
+            copy="Most people juggle a savings app, a bank app, a broker and a notes file. Thrift Savings puts the four jobs in one place — without pretending they carry the same risk."
           />
         </div>
         <div className="products">
@@ -543,7 +543,7 @@ const detailPages = [
     tone: 'blue',
     icon: <Users size={20} />,
     title: "Who it's for",
-    copy: 'The two groups Apex is designed for, the money jobs they bring, and the confidence each stage is meant to build.',
+    copy: 'The two groups Thrift Savings is designed for, the money jobs they bring, and the confidence each stage is meant to build.',
   },
   {
     to: '/products',
@@ -667,7 +667,7 @@ function DesktopBand() {
           <div className="band-app">
             <div className="band-side">
               <div className="brandline">
-                <ShieldCheck size={16} /> Apex
+                <ShieldCheck size={16} /> Thrift Savings
               </div>
               <span className="on">
                 <Wallet size={13} /> Overview
@@ -773,7 +773,7 @@ function Install() {
               <Smartphone size={13} /> Installable web app
             </span>
             <h2>
-              Put Apex on your <em>home screen.</em>
+              Put Thrift Savings on your <em>home screen.</em>
             </h2>
             <p>
               The mobile app is a progressive web app: open the link on your phone, choose “Add to Home
@@ -794,7 +794,7 @@ function Install() {
             </p>
           </div>
           <div className="install-qr">
-            {qr ? <img src={qr} alt="QR code to open the Apex mobile app" /> : <div className="qr-placeholder" />}
+            {qr ? <img src={qr} alt="QR code to open the Thrift Savings mobile app" /> : <div className="qr-placeholder" />}
             <b>{live ? 'Scan to install' : 'Install link opens with launch'}</b>
           </div>
         </div>
@@ -850,7 +850,7 @@ function Footer() {
         </div>
         <div className="footer-bottom">
           <p>
-            © 2026 Apex Finance — concept product. Apex Finance is a design and engineering concept, not a
+            © 2026 Thrift Savings — concept product. Thrift Savings is a design and engineering concept, not a
             licensed financial institution. Nothing here is an offer to accept deposits, provide payment
             services, deal in securities or give investment advice. Balances, prices, plans and
             transactions shown in the apps are illustrative demo data. Real products, rates, fees, limits
@@ -866,37 +866,37 @@ function Footer() {
 
 const pageMeta: Record<string, { title: string; description: string }> = {
   '/': {
-    title: 'Apex Finance — Save. Access. Invest. Grow.',
+    title: 'Thrift Savings — Save. Access. Invest. Grow.',
     description:
-      'Apex Finance brings savings, wallet and beginner-friendly share investing into one simple, transparent app. Nigeria-first.',
+      'Thrift Savings brings savings, wallet and beginner-friendly share investing into one simple, transparent app. Nigeria-first.',
   },
   '/who-its-for': {
-    title: "Who it's for — individuals and roadside shops | Apex Finance",
+    title: "Who it's for — individuals and roadside shops | Thrift Savings",
     description:
-      'Apex Finance is designed for salary earners, keke and okada riders, market traders, mechanics, mallams, provision shops, hair dressers, tailors and poultry sellers.',
+      'Thrift Savings is designed for salary earners, keke and okada riders, market traders, mechanics, mallams, provision shops, hair dressers, tailors and poultry sellers.',
   },
   '/products': {
-    title: 'Products — savings, wallet and share investing | Apex Finance',
+    title: 'Products — savings, wallet and share investing | Thrift Savings',
     description:
       'Flexible, fixed and target savings, a wallet with visible states, and NGX or US share orders with fees and risk shown before you confirm.',
   },
   '/how-it-works': {
-    title: 'How it works — from phone number to portfolio | Apex Finance',
+    title: 'How it works — from phone number to portfolio | Thrift Savings',
     description:
       'Six steps from a phone number to a portfolio, plus what every confirmation screen repeats before money moves.',
   },
   '/security': {
-    title: 'Security — controls, verification and custody | Apex Finance',
+    title: 'Security — controls, verification and custody | Thrift Savings',
     description:
-      'What the Apex Finance demo actually enforces, how verification levels work, who would hold the risk, and the gaps still open.',
+      'What the Thrift Savings demo actually enforces, how verification levels work, who would hold the risk, and the gaps still open.',
   },
   '/pricing': {
-    title: 'Pricing — fees, savings rates and disclosures | Apex Finance',
+    title: 'Pricing — fees, savings rates and disclosures | Thrift Savings',
     description:
       'Everyday fees, worked savings examples, share-order costs, FX quotes and plain-language disclosures.',
   },
   '/faq': {
-    title: 'FAQ — accounts, money, savings and investing | Apex Finance',
+    title: 'FAQ — accounts, money, savings and investing | Thrift Savings',
     description:
       'Answers about sign-in, transfers, savings plans, share orders, security and what this prototype really is.',
   },
@@ -933,7 +933,7 @@ function Audience() {
                 Built for the daily hustle. <em>Not the boardroom.</em>
               </>
             }
-            copy="Apex is built for salary earners, keke and okada riders, market traders and mechanics — and for the roadside shops run by mallams, provision sellers, hair dressers, tailors and poultry sellers."
+            copy="Thrift Savings is built for salary earners, keke and okada riders, market traders and mechanics — and for the roadside shops run by mallams, provision sellers, hair dressers, tailors and poultry sellers."
           />
         </div>
         <div className="audience-grid">
@@ -1028,7 +1028,7 @@ function Testimonials() {
               Real hustles. <em>Small money, moved well.</em>
             </>
           }
-          copy="Six people Apex is designed around — a provision shop, a market stall, a workshop, a salary, a freelance laptop and an okada. Each one saves on a different rhythm."
+          copy="Six people Thrift Savings is designed around — a provision shop, a market stall, a workshop, a salary, a freelance laptop and an okada. Each one saves on a different rhythm."
         />
         <div className="story-grid">
           {stories.map((story) => (
@@ -1120,8 +1120,8 @@ export default function App() {
 
   useEffect(() => {
     const meta = pageMeta[path] ?? {
-      title: 'Page not found — Apex Finance',
-      description: 'The page you asked for does not exist on the Apex Finance concept site.',
+      title: 'Page not found — Thrift Savings',
+      description: 'The page you asked for does not exist on the Thrift Savings concept site.',
     };
     document.title = meta.title;
     document

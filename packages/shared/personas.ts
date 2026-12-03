@@ -82,7 +82,7 @@ export const paymentsEnabledForOwner = (owner: string) => owner.trim() !== 'muha
 
 export const welcomeNotification = (): Notification => ({
   id: 'nt-welcome',
-  title: 'Welcome to Apex',
+  title: 'Welcome to Thrift Savings',
   body: 'Your account is ready. Save your first ₦500 whenever you like — small steps add up.',
   time: new Date().toISOString(),
   kind: 'kyc',
@@ -142,7 +142,7 @@ const deboNotifications: Notification[] = [
   },
   {
     id: 'nt-debo-welcome',
-    title: 'Welcome to Apex',
+    title: 'Welcome to Thrift Savings',
     body: 'Your wallet is ready and your first savings plan is active.',
     time: '2026-11-28T10:20:00+01:00',
     kind: 'kyc',
@@ -442,7 +442,7 @@ const praiseMoves: Array<Omit<Txn, 'ref'>> = [
   {
     id: 'praise-transfer-ngozi',
     title: 'Transfer to Ngozi Eze',
-    meta: 'Apex wallet · @ngozi · family support',
+    meta: 'Thrift wallet · @ngozi · family support',
     amount: -50000,
     date: at(2026, 8, 16),
     status: 'Completed',
@@ -451,7 +451,7 @@ const praiseMoves: Array<Omit<Txn, 'ref'>> = [
   {
     id: 'praise-transfer-emeka',
     title: 'Transfer to Emeka Obi',
-    meta: 'Apex wallet · @emeka · school books',
+    meta: 'Thrift wallet · @emeka · school books',
     amount: -25000,
     date: at(2026, 6, 11),
     status: 'Completed',

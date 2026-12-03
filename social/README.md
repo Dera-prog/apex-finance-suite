@@ -1,4 +1,4 @@
-# Apex Finance — social media kit
+# Thrift Savings — social media kit
 
 Everything needed to post the case study on LinkedIn, Instagram and X. Assets are rendered from HTML at each platform's native size, so type stays sharp at full resolution.
 
@@ -27,7 +27,7 @@ social/
 
 ### LinkedIn — document carousel
 1. Start a post → **Add a document** → upload `linkedin/apex-case-study-carousel.pdf`.
-2. Name the document: `Apex Finance — product case study`.
+2. Name the document: `Thrift Savings — product case study`.
 3. Paste the body from `copy/linkedin.md`.
 4. Publish, then immediately add the **first comment** with the four links.
 5. Hashtags go at the end of the body: `#ProductDesign #Fintech #DesignSystems #UX #Frontend #Nigeria`.
@@ -62,7 +62,7 @@ These are not decoration — they are the reason the case study works:
 
 - **No invented outcomes.** KPIs and guardrails are proposed, not measured. Never add "we increased X by Y%".
 - **Rates are illustrative.** 16% p.a., 12% p.a. and 14% p.a. in the demo are sample numbers, not offers.
-- **Apex is a portfolio concept**, not a licensed institution. The disclaimer stays in the alt text, the captions and page 8.
+- **Thrift Savings is a portfolio concept**, not a licensed institution. The disclaimer stays in the alt text, the captions and page 8.
 - **Prices are delayed 15 minutes**, and the screen says so.
 
 ---
@@ -71,7 +71,7 @@ These are not decoration — they are the reason the case study works:
 
 Every asset has alt text in its platform's copy file. Short version:
 
-- Cover — "Banking that grows with you" with the Apex mobile home screen.
+- Cover — "Banking that grows with you" with the Thrift Savings mobile home screen.
 - Savings — a fixed plan showing 16% p.a., opened 20 October, matures 18 January, locked until maturity.
 - Movement — the send sheet showing ₦0.00 fee and instant settlement before the send button.
 - Shares — NGX portfolio, USD wallet, six holdings, 15-minute delay badge.

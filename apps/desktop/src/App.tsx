@@ -613,7 +613,7 @@ function MoneyModal({ mode, onClose }: { mode: 'add' | 'withdraw' | 'transfer'; 
             </div>
             <div className="field">
               <label className="field-label" htmlFor="tag">
-                Apex tag
+                Thrift tag
               </label>
               <input id="tag" className="input" value={tag} onChange={(e) => setTag(e.target.value)} placeholder="@tag" />
             </div>
@@ -2099,7 +2099,7 @@ function InvestPage({ open }: { open: (m: ModalState) => void }) {
             </span>
             <h3 style={{ marginTop: 6, fontSize: 15 }}>Share prices can fall.</h3>
             <p style={{ marginTop: 6, fontSize: 10.5, lineHeight: 1.6, color: 'rgba(255,255,255,.55)' }}>
-              Apex does not promise a return on investments. Past performance is not a guide to future
+              Thrift Savings does not promise a return on investments. Past performance is not a guide to future
               performance. Only invest money you can leave for a while.
             </p>
           </div>
@@ -2471,7 +2471,7 @@ function SettingsPage({
                 onClick={() =>
                   note(
                     'Terms & Conditions',
-                    'Apex Finance is a portfolio concept, not a licensed financial institution. No real money moves in this demo.',
+                    'Thrift Savings is a portfolio concept, not a licensed financial institution. No real money moves in this demo.',
                   )
                 }
               >
@@ -2511,7 +2511,7 @@ function SettingsPage({
           <button type="button" className="account-logout" onClick={onSignOut}>
             Log Out
           </button>
-          <p className="version">Apex Finance · Desktop demo · v1.0</p>
+          <p className="version">Thrift Savings · Desktop demo · v1.0</p>
         </div>
       </div>
     </div>
@@ -3020,11 +3020,11 @@ function AuthFlow({
           <div className="auth-mark">
             <Logo size={38} />
           </div>
-          <h1>{signup ? 'Create your Apex account' : (persona?.greeting ?? 'Welcome back, Amanda')}</h1>
+          <h1>{signup ? 'Create your Thrift Savings account' : (persona?.greeting ?? 'Welcome back, Amanda')}</h1>
           <p className="auth-sub">
             {signup
               ? 'Use a Nigerian number. We will send a six-digit code to confirm it.'
-              : 'Sign in with the phone number registered on your Apex account. Demo numbers: 803 555 0147 Amanda · 0148 Debo · 0149 Praise · 0150 Muhammad.'}
+              : 'Sign in with the phone number registered on your Thrift Savings account. Demo numbers: 803 555 0147 Amanda · 0148 Debo · 0149 Praise · 0150 Muhammad.'}
           </p>
           {!signup && (
             <div className="persona-picker" role="group" aria-label="Demo accounts">
@@ -3092,7 +3092,7 @@ function AuthFlow({
             </button>
           </form>
           <p className="auth-legal">
-            By continuing you agree to the demo terms. Apex Finance is a portfolio concept, not a licensed financial
+            By continuing you agree to the demo terms. Thrift Savings is a portfolio concept, not a licensed financial
             institution.
           </p>
         </div>
@@ -3311,7 +3311,7 @@ function NewOverview({
             <Sparkles size={18} />
           </span>
           <div>
-            <b>Welcome to Apex</b>
+            <b>Welcome to Thrift Savings</b>
             <span>
               {s.paymentsEnabled === false
                 ? 'Save your first ₦500 whenever you are ready.'
@@ -3540,7 +3540,7 @@ function Workspace({ onSignOut }: { onSignOut: () => void }) {
       )}
       {modal?.type === 'receipt' && <ReceiptModal txn={modal.txn} onClose={() => setModal(null)} />}
       {modal?.type === 'info' && (
-        <ModalShell title={modal.title} sub="Apex Finance · demo notes" onClose={() => setModal(null)}>
+        <ModalShell title={modal.title} sub="Thrift Savings · demo notes" onClose={() => setModal(null)}>
           <p style={{ fontSize: 12, lineHeight: 1.65, color: 'var(--ink-600)' }}>{modal.body}</p>
           <div style={{ display: 'flex', justifyContent: 'flex-end', marginTop: 16 }}>
             <button type="button" className="btn btn-primary btn-sm" onClick={() => setModal(null)}>
