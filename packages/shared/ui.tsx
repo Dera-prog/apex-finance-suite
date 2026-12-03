@@ -3,23 +3,38 @@ import { useId } from 'react';
 export function ApexMark({ size = 36 }: { size?: number }) {
   const gid = useId().replace(/:/g, '');
   return (
-    <svg width={size} height={size} viewBox="0 0 40 40" fill="none" aria-hidden="true">
+    <svg width={size} height={size} viewBox="0 0 48 48" fill="none" aria-hidden="true">
       <defs>
-        <linearGradient id={`apex-${gid}`} x1="4" y1="2" x2="36" y2="38" gradientUnits="userSpaceOnUse">
+        <linearGradient id={`apex-${gid}`} x1="4" y1="2" x2="44" y2="46" gradientUnits="userSpaceOnUse">
           <stop stopColor="#3B78FF" />
           <stop offset="0.55" stopColor="#1D52CE" />
           <stop offset="1" stopColor="#0034A8" />
         </linearGradient>
       </defs>
-      <rect width="40" height="40" rx="12" fill={`url(#apex-${gid})`} />
+      <rect width="48" height="48" rx="13" fill={`url(#apex-${gid})`} />
+      <g transform="rotate(90 24 24)">
+        <path
+          d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"
+          fill="#fff"
+          transform="translate(8.4 8.4) scale(1.3)"
+        />
+      </g>
+      <circle cx="30.8" cy="17.8" r="1.95" fill={`url(#apex-${gid})`} />
       <path
-        d="M11.5 28.5 20 10.5l8.5 18"
-        stroke="white"
-        strokeWidth="3.4"
+        d="M16.6 30.4 21.2 25.8l3.2 3 4.4-6"
+        stroke="#1D52CE"
+        strokeWidth="2.5"
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      <path d="M15.4 22.6h9.2" stroke="white" strokeWidth="3.4" strokeLinecap="round" />
+      <path
+        d="M25.4 22.6 29.7 22.8 29.5 27"
+        stroke="#1D52CE"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <circle cx="37.6" cy="10.8" r="3" fill="#F4A63C" />
     </svg>
   );
 }
