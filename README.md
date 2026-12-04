@@ -11,6 +11,8 @@ A four-surface product suite for a fictional Nigerian savings-and-investing app:
 | Desktop app | [apex-finance-desktop.vercel.app](https://apex-finance-desktop.vercel.app) | Desktop web app demo |
 | Mobile PWA | [apex-finance-mobile.vercel.app](https://apex-finance-mobile.vercel.app) | Installable mobile app demo |
 
+All four surfaces are also mirrored on GitHub Pages at [dera-prog.github.io/thrift-savings-suite](https://dera-prog.github.io/thrift-savings-suite), built and deployed by `.github/workflows/pages.yml`. Pages serves the static builds; sign-in, balances and writes still go to the live API on Vercel.
+
 The demo apps sign in with a real one-time code from the API; until an SMS gateway is configured the code is returned as `devCode` and shown on the OTP screen. No real money moves.
 
 ## Screenshots
