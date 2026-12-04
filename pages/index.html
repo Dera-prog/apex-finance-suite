@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Thrift Savings — live builds</title>
+    <meta
+      name="description"
+      content="Case study, marketing website, desktop app and mobile PWA for Thrift Savings — a savings and investing suite built for Nigeria."
+    />
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <style>
+      :root {
+        color-scheme: dark;
+        --ink: #f7f9ff;
+        --muted: #9fb0d4;
+        --line: rgba(159, 176, 212, 0.22);
+        --blue: #3b78ff;
+        --navy: #050f2c;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background:
+          radial-gradient(900px 520px at 82% -10%, rgba(59, 120, 255, 0.28), transparent 62%),
+          radial-gradient(700px 480px at -10% 110%, rgba(29, 82, 206, 0.2), transparent 60%),
+          var(--navy);
+        color: var(--ink);
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      main { max-width: 1040px; margin: 0 auto; padding: 56px 24px 40px; }
+      header { display: flex; align-items: center; gap: 12px; }
+      .mark { width: 44px; height: 44px; flex: none; }
+      .wordmark { display: flex; flex-direction: column; line-height: 1.05; }
+      .wordmark b { font-size: 19px; font-weight: 650; letter-spacing: -0.01em; }
+      .wordmark span { font-size: 9px; font-weight: 650; letter-spacing: 0.34em; color: var(--muted); }
+      h1 {
+        margin: 56px 0 14px;
+        max-width: 17ch;
+        font-size: clamp(34px, 5.4vw, 54px);
+        line-height: 1.04;
+        letter-spacing: -0.035em;
+        font-weight: 640;
+      }
+      .lede { margin: 0 0 40px; max-width: 62ch; font-size: 17px; line-height: 1.6; color: var(--muted); }
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      .card {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        padding: 22px 22px 20px;
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.015));
+        color: inherit;
+        text-decoration: none;
+        transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+      }
+      .card:hover, .card:focus-visible {
+        border-color: rgba(59, 120, 255, 0.7);
+        background: linear-gradient(180deg, rgba(59, 120, 255, 0.14), rgba(59, 120, 255, 0.04));
+        transform: translateY(-2px);
+        outline: none;
+      }
+      .card b { font-size: 17px; font-weight: 620; }
+      .card span { font-size: 14px; line-height: 1.55; color: var(--muted); }
+      .card em { margin-top: 10px; font-size: 13px; font-style: normal; font-weight: 600; color: #8fb2ff; }
+      .demo {
+        margin-top: 28px;
+        padding: 16px 18px;
+        border: 1px dashed var(--line);
+        border-radius: 12px;
+        font-size: 14px;
+        line-height: 1.6;
+        color: var(--muted);
+      }
+      .demo b { color: var(--ink); font-weight: 600; }
+      footer {
+        margin-top: 44px;
+        padding-top: 20px;
+        border-top: 1px solid var(--line);
+        font-size: 13px;
+        line-height: 1.6;
+        color: var(--muted);
+      }
+      footer a { color: #8fb2ff; text-decoration: none; }
+      @media (max-width: 720px) {
+        main { padding-top: 40px; }
+        .cards { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <svg class="mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="g" x1="4" y1="2" x2="44" y2="46" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#3B78FF" />
+              <stop offset=".55" stop-color="#1D52CE" />
+              <stop offset="1" stop-color="#0034A8" />
+            </linearGradient>
+          </defs>
+          <rect width="48" height="48" rx="13" fill="url(#g)" />
+          <g transform="rotate(90 24 24)">
+            <path
+              d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"
+              fill="#fff"
+              transform="translate(8.4 8.4) scale(1.3)"
+            />
+          </g>
+          <circle cx="30.8" cy="17.8" r="1.95" fill="url(#g)" />
+          <path d="M16.6 30.4 21.2 25.8l3.2 3 4.4-6" stroke="#1D52CE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M25.4 22.6 29.7 22.8 29.5 27" stroke="#1D52CE" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+          <circle cx="37.6" cy="10.8" r="3" fill="#F4A63C" />
+        </svg>
+        <span class="wordmark"><b>Thrift</b><span>SAVINGS</span></span>
+      </header>
+
+      <h1>One product, four working surfaces.</h1>
+      <p class="lede">
+        Thrift Savings is a savings, wallet and share-investing suite built for everyday earners in
+        Nigeria. Every surface below is the real build, served as static pages from GitHub — accounts,
+        balances and activity still come from the live ledger API.
+      </p>
+
+      <ul class="cards">
+        <li>
+          <a class="card" href="./case-study/">
+            <b>Case study</b>
+            <span>The brief, design system, surfaces and measures behind the build.</span>
+            <em>Read the case study →</em>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="./website/">
+            <b>Marketing website</b>
+            <span>Who it’s for, how it works, pricing, security and answers.</span>
+            <em>Open the website →</em>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="./desktop/">
+            <b>Desktop app</b>
+            <span>The full dashboard: overview, wallet, savings plans, investing and activity.</span>
+            <em>Open the desktop app →</em>
+          </a>
+        </li>
+        <li>
+          <a class="card" href="./mobile/">
+            <b>Mobile app</b>
+            <span>The installable phone build — add it to your home screen and it runs full screen.</span>
+            <em>Open the mobile app →</em>
+          </a>
+        </li>
+      </ul>
+
+      <p class="demo">
+        Demo sign-in: phone <b>803 555 0147</b> (Amanda), then any four-digit PIN. The one-time code
+        appears on screen while SMS is unconfigured. Other demo customers use 0148–0150.
+      </p>
+
+      <footer>
+        © 2026 Thrift Savings — a concept product, not a licensed financial institution. These are
+        static builds hosted on GitHub Pages; the ledger API runs separately.
+        <a href="https://github.com/Dera-prog/thrift-savings-suite">Source on GitHub</a>.
+      </footer>
+    </main>
+  </body>
+</html>

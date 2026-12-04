@@ -1,16 +1,40 @@
 import { useEffect, useState } from 'react';
 import type { AnchorHTMLAttributes, MouseEvent } from 'react';
 
+/** Static hosts (GitHub Pages) build with an absolute Vite base like /thrift-savings-suite/case-study/. */
+const BASE = import.meta.env.BASE_URL.startsWith('/') ? import.meta.env.BASE_URL.replace(/\/+$/, '') : '';
+const DEEP_LINK_KEY = 'thrift-pages-deep-link';
+
+const stripBase = (pathname: string) => {
+  if (!BASE) return pathname;
+  if (pathname === BASE) return '/';
+  return pathname.startsWith(`${BASE}/`) ? pathname.slice(BASE.length) : pathname;
+};
+
+const withBase = (to: string) => (BASE ? `${BASE}${to.startsWith('/') ? to : `/${to}`}` : to);
+
 const normalize = (pathname: string) => {
   const clean = pathname.replace(/\/+$/, '');
   return clean === '' ? '/' : clean;
 };
 
+/** The Pages 404.html redirect parks a deep path here so a reload can reopen it. */
+const restoreDeepLink = () => {
+  if (!BASE) return;
+  const saved = sessionStorage.getItem(DEEP_LINK_KEY);
+  if (!saved) return;
+  sessionStorage.removeItem(DEEP_LINK_KEY);
+  window.history.replaceState({}, '', withBase(saved));
+};
+
 export const usePath = () => {
-  const [path, setPath] = useState(() => normalize(window.location.pathname));
+  const [path, setPath] = useState(() => {
+    restoreDeepLink();
+    return normalize(stripBase(window.location.pathname));
+  });
 
   useEffect(() => {
-    const update = () => setPath(normalize(window.location.pathname));
+    const update = () => setPath(normalize(stripBase(window.location.pathname)));
     window.addEventListener('popstate', update);
     return () => window.removeEventListener('popstate', update);
   }, []);
@@ -19,7 +43,8 @@ export const usePath = () => {
 };
 
 export function navigate(to: string) {
-  const url = new URL(to, window.location.origin);
+  const target = withBase(to);
+  const url = new URL(target, window.location.origin);
   const samePath = normalize(url.pathname) === normalize(window.location.pathname);
 
   if (samePath) {
@@ -28,7 +53,7 @@ export function navigate(to: string) {
     return;
   }
 
-  window.history.pushState({}, '', to);
+  window.history.pushState({}, '', target);
   window.dispatchEvent(new PopStateEvent('popstate'));
 }
 
@@ -46,7 +71,7 @@ export function Link({ to, onClick, children, ...rest }: LinkProps) {
   };
 
   return (
-    <a href={to} onClick={handleClick} {...rest}>
+    <a href={withBase(to)} onClick={handleClick} {...rest}>
       {children}
     </a>
   );

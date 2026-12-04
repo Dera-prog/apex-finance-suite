@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page not found — Thrift Savings</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: #050f2c;
+        color: #f7f9ff;
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        text-align: center;
+      }
+      main { padding: 32px; }
+      p { color: #9fb0d4; }
+      a { color: #8fb2ff; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Page not found</h1>
+      <p>Taking you back to the Thrift Savings home page…</p>
+      <p><a href="./">Open the home page</a></p>
+    </main>
+    <script>
+      (function () {
+        var base = '/thrift-savings-suite/';
+        var apps = ['case-study', 'website', 'desktop', 'mobile'];
+        var path = location.pathname;
+        if (path.indexOf(base) === 0) {
+          var rest = path.slice(base.length);
+          var app = rest.split('/')[0];
+          if (apps.indexOf(app) !== -1) {
+            var inner = '/' + rest.slice(app.length + 1);
+            if (inner !== '/') {
+              try {
+                sessionStorage.setItem('thrift-pages-deep-link', inner + location.search + location.hash);
+              } catch (error) {}
+            }
+            location.replace(base + app + '/');
+            return;
+          }
+        }
+        location.replace(base);
+      })();
+    </script>
+  </body>
+</html>
